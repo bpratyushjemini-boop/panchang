@@ -7,6 +7,7 @@ import {
   getMoonriseMoonset,
   normalizeDegrees,
 } from "./astronomy";
+import { calculateChoghadiyas } from "./choghadiya";
 
 // Bilingual lists of months, tithis, nakshatras, etc.
 export const MAAS_LIST = [
@@ -333,6 +334,46 @@ export function calculatePanchang(date: Date, location: Location): PanchangData 
     timezoneOffsetHours
   );
 
+  // 11. Calculate Lunar Phase details
+  const illumination = Math.round((1 - Math.abs(tithiIndex - 15) / 15) * 100);
+  let phaseName = { en: "Waxing Gibbous", hi: "शुक्ल पक्ष - गिब्बस" };
+  let phaseIcon = "🌒";
+
+  if (tithiIndex === 15) {
+    phaseName = { en: "Full Moon (Purnima)", hi: "पूर्णिमा (पूर्ण चंद्र)" };
+    phaseIcon = "🌕";
+  } else if (tithiIndex === 30) {
+    phaseName = { en: "New Moon (Amavasya)", hi: "अमावस्या (नव चंद्र)" };
+    phaseIcon = "🌑";
+  } else if (tithiIndex === 7 || tithiIndex === 8) {
+    phaseName = { en: "First Quarter", hi: "प्रथम चतुर्थांश" };
+    phaseIcon = "🌓";
+  } else if (tithiIndex === 22 || tithiIndex === 23) {
+    phaseName = { en: "Last Quarter", hi: "अंतिम चतुर्थांश" };
+    phaseIcon = "🌗";
+  } else if (tithiIndex > 0 && tithiIndex < 7) {
+    phaseName = { en: "Waxing Crescent", hi: "शुक्ल प्रतिपदा - अर्धचंद्र" };
+    phaseIcon = "🌒";
+  } else if (tithiIndex > 8 && tithiIndex < 15) {
+    phaseName = { en: "Waxing Gibbous", hi: "शुक्ल अष्टमी - कुब्ज चंद्र" };
+    phaseIcon = "🌔";
+  } else if (tithiIndex > 15 && tithiIndex < 22) {
+    phaseName = { en: "Waning Gibbous", hi: "कृष्ण प्रतिपदा - कुब्ज चंद्र" };
+    phaseIcon = "🌖";
+  } else if (tithiIndex > 23 && tithiIndex < 30) {
+    phaseName = { en: "Waning Crescent", hi: "कृष्ण अष्टमी - अर्धचंद्र" };
+    phaseIcon = "🌘";
+  }
+
+  const lunarPhase = {
+    name: phaseName,
+    illumination,
+    icon: phaseIcon,
+  };
+
+  // 12. Calculate Choghadiya details
+  const choghadiyas = calculateChoghadiyas(date, sunrise, sunset);
+
   const y = date.getFullYear();
   const m = (date.getMonth() + 1).toString().padStart(2, "0");
   const d = date.getDate().toString().padStart(2, "0");
@@ -358,6 +399,8 @@ export function calculatePanchang(date: Date, location: Location): PanchangData 
       samvatsar: samvatsarTerm,
     },
     muhurtas,
+    lunarPhase,
+    choghadiyas,
   };
 }
 

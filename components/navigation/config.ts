@@ -1,4 +1,4 @@
-import { Home, Calendar, Sparkles, Settings, LucideIcon } from "lucide-react";
+import { Home, Calendar, Sparkles, Settings, Bot, LucideIcon } from "lucide-react";
 
 export interface NavItem {
   href: string;
@@ -31,6 +31,12 @@ export const NAVIGATION_ITEMS: NavItem[] = [
     label: { en: "Festivals", hi: "त्योहार" },
     icon: Sparkles,
     description: { en: "Upcoming Vrats & Holidays", hi: "आगामी व्रत और अवकाश" },
+  },
+  {
+    href: "/ai",
+    label: { en: "AI Assistant", hi: "एआई सहायक" },
+    icon: Bot,
+    description: { en: "Bilingual Vedic Guide", hi: "द्विभाषी वैदिक गाइड" },
   },
   {
     href: "/settings",

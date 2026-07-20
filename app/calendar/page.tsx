@@ -1,21 +1,23 @@
+"use client";
+
 import React from "react";
 import PanchangCalendar from "@/components/calendar/PanchangCalendar";
+import SectionHeader from "@/components/shared/SectionHeader";
+import { useApp } from "@/context/AppContext";
 
 export default function CalendarPage() {
+  const { language } = useApp();
+
   return (
-    <div className="space-y-8 animate-fade-in">
-      {/* Header */}
-      <div className="pt-2">
-        <span className="text-xs md:text-sm font-semibold text-primary/80 uppercase tracking-widest block">
-          Interactive Vedic Grid
-        </span>
-        <h1 className="text-3xl md:text-4xl font-black text-foreground mt-1 tracking-tight">
-          Calendar • कैलेंडर
-        </h1>
-        <p className="text-xs font-semibold text-muted-foreground uppercase tracking-wider mt-0.5">
-          Select dates to view daily tithi and fasts
-        </p>
-      </div>
+    <div className="space-y-6 md:space-y-8 animate-fade-in">
+      {/* Reusable Section Header */}
+      <SectionHeader
+        title={{ en: "Calendar", hi: "कैलेंडर" }}
+        subtitle={{ en: "Select dates to view daily tithi and fasts", hi: "दैनिक तिथि और व्रत देखने के लिए तिथियां चुनें" }}
+        category={{ en: "Interactive Vedic Grid", hi: "इंटरैक्टिव वैदिक ग्रिड" }}
+        language={language}
+        className="pt-2"
+      />
 
       {/* Main Monthly Calendar & Daily Detail Widgets */}
       <PanchangCalendar />

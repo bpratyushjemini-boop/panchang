@@ -180,3 +180,45 @@
 .stagger-2 { animation-delay: 100ms; }
 .stagger-3 { animation-delay: 150ms; }
 .stagger-4 { animation-delay: 200ms; }
+
+/* Print Media Stylesheet */
+@media print {
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+    font-size: 12pt !important;
+  }
+  
+  /* Hide navigation, buttons, controls, and widgets during print */
+  nav,
+  header,
+  button,
+  .no-print,
+  a[href^="/settings"],
+  a[href^="/ai"],
+  .dashboard-controls,
+  .quick-actions-section,
+  .search-history-section,
+  .ai-suggestions-panel {
+    display: none !important;
+  }
+  
+  /* Reset shadows and borders for paper output */
+  .card,
+  div[class*="border-border"],
+  div[class*="shadow-subtle"],
+  div[class*="bg-white"] {
+    background: transparent !important;
+    border: 1px solid #cccccc !important;
+    box-shadow: none !important;
+    page-break-inside: avoid;
+  }
+
+  /* Clear absolute layout heights to allow standard flow page printing */
+  main,
+  div {
+    height: auto !important;
+    max-height: none !important;
+    overflow: visible !important;
+  }
+}

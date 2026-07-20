@@ -6,6 +6,8 @@ import { ThemeProvider } from "@/components/ThemeProvider";
 import { AppProvider } from "@/context/AppContext";
 import Sidebar from "@/components/navigation/Sidebar";
 import BottomNavbar from "@/components/navigation/BottomNavbar";
+import AnalyticsTracker from "@/components/AnalyticsTracker";
+import EcosystemIntegrations from "@/components/shared/EcosystemIntegrations";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-sans" });
 
@@ -22,8 +24,25 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   title: "Panchang - Modern Hindu & International Calendar",
   description: "A bilingual Hindu Panchang and Gregorian calendar application.",
-  icons: {
-    icon: "/favicon.ico",
+  metadataBase: new URL("http://localhost:3000"),
+  openGraph: {
+    title: "Panchang - Modern Hindu & International Calendar",
+    description: "A bilingual Hindu Panchang and Gregorian calendar application.",
+    images: [
+      {
+        url: "/logo.png",
+        width: 512,
+        height: 512,
+        alt: "Panchang Logo",
+      },
+    ],
+    type: "website",
+  },
+  twitter: {
+    card: "summary",
+    title: "Panchang - Modern Hindu & International Calendar",
+    description: "A bilingual Hindu Panchang and Gregorian calendar application.",
+    images: ["/logo.png"],
   },
 };
 
@@ -53,6 +72,11 @@ export default function RootLayout({
           disableTransitionOnChange
         >
           <AppProvider>
+            {/* Automatic Route Interaction Analytics */}
+            <AnalyticsTracker />
+            {/* Global keyboard shortcuts and gesture swipes */}
+            <EcosystemIntegrations />
+
             {/* Left Sidebar - Displayed on Tablet/Desktop, Hidden on Mobile */}
             <Sidebar />
 

@@ -7,6 +7,7 @@ import { cn } from "@/lib/utils";
 import { useApp } from "@/context/AppContext";
 import { useTheme } from "next-themes";
 import { Sun, Moon, Monitor } from "lucide-react";
+import Logo from "@/components/Logo";
 
 export default function Sidebar() {
   const pathname = usePathname();
@@ -28,9 +29,7 @@ export default function Sidebar() {
       {/* Brand Header */}
       <div className="space-y-10">
         <Link href="/" className="flex items-center gap-3 px-2 group">
-          <div className="w-10 h-10 rounded-2xl bg-primary/10 flex items-center justify-center text-xl shadow-subtle transition-transform duration-300 group-hover:scale-105">
-            🕉️
-          </div>
+          <Logo size={40} className="rounded-2xl bg-primary/10 p-1 shadow-subtle transition-transform duration-300 group-hover:scale-105" priority />
           <div>
             <h1 className="text-[17px] font-extrabold text-foreground tracking-tight leading-none">
               Panchang

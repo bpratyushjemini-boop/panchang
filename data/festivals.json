@@ -1,7 +1,10 @@
 [
   {
     "id": "makar-sankranti",
-    "name": { "en": "Makar Sankranti", "hi": "मकर संक्रांति" },
+    "name": {
+      "en": "Makar Sankranti",
+      "hi": "मकर संक्रांति"
+    },
     "type": "festival",
     "date": "2026-01-14",
     "description": {
@@ -17,15 +20,27 @@
       "hi": "पौराणिक कथाओं के अनुसार, इस दिन सूर्य देव अपने पुत्र शनि (मकर राशि के स्वामी) से मिलने जाते हैं। यह दिन पारिवारिक संबंधों में मधुरता लाने का प्रतीक है। भीष्म पितामह ने भी अपने प्राण त्यागने के लिए उत्तरायण का इंतजार किया था।"
     },
     "rituals": [
-      { "en": "Taking a holy bath in sacred rivers like Ganges", "hi": "गंगा जैसी पवित्र नदियों में स्नान करना" },
-      { "en": "Flying colorful kites", "hi": "रंग-बिरंगी पतंगें उड़ाना" },
-      { "en": "Making and sharing sweets made of sesame and jaggery (Til-Gul)", "hi": "तिल और गुड़ के लड्डू बनाना और बांटना" }
+      {
+        "en": "Taking a holy bath in sacred rivers like Ganges",
+        "hi": "गंगा जैसी पवित्र नदियों में स्नान करना"
+      },
+      {
+        "en": "Flying colorful kites",
+        "hi": "रंग-बिरंगी पतंगें उड़ाना"
+      },
+      {
+        "en": "Making and sharing sweets made of sesame and jaggery (Til-Gul)",
+        "hi": "तिल और गुड़ के लड्डू बनाना और बांटना"
+      }
     ],
     "muhurta": "08:15 AM to 05:45 PM"
   },
   {
     "id": "vasant-panchami",
-    "name": { "en": "Vasant Panchami", "hi": "बसंत पंचमी" },
+    "name": {
+      "en": "Vasant Panchami",
+      "hi": "बसंत पंचमी"
+    },
     "type": "festival",
     "date": "2026-01-22",
     "description": {
@@ -41,15 +56,27 @@
       "hi": "माना जाता है कि इस दिन ब्रह्मांड को वाणी और बुद्धि प्रदान करने के लिए ब्रह्मा जी ने देवी सरस्वती की रचना की थी। उनके अवतरण से सृष्टि में स्वर गूंज उठे थे।"
     },
     "rituals": [
-      { "en": "Saraswati Puja wearing yellow clothes", "hi": "पीले वस्त्र पहनकर सरस्वती पूजा करना" },
-      { "en": "Offering yellow flowers and sweet saffron rice", "hi": "पीले फूल और मीठे पीले चावल का भोग लगाना" },
-      { "en": "Initiating children into learning (Vidyarambh)", "hi": "बच्चों का विद्यारंभ संस्कार करना" }
+      {
+        "en": "Saraswati Puja wearing yellow clothes",
+        "hi": "पीले वस्त्र पहनकर सरस्वती पूजा करना"
+      },
+      {
+        "en": "Offering yellow flowers and sweet saffron rice",
+        "hi": "पीले फूल और मीठे पीले चावल का भोग लगाना"
+      },
+      {
+        "en": "Initiating children into learning (Vidyarambh)",
+        "hi": "बच्चों का विद्यारंभ संस्कार करना"
+      }
     ],
     "muhurta": "07:12 AM to 12:35 PM"
   },
   {
     "id": "maha-shivratri",
-    "name": { "en": "Maha Shivratri", "hi": "महाशिवरात्रि" },
+    "name": {
+      "en": "Maha Shivratri",
+      "hi": "महाशिवरात्रि"
+    },
     "type": "festival",
     "date": "2026-02-15",
     "description": {
@@ -65,15 +92,27 @@
       "hi": "पौराणिक कथाओं के अनुसार, इसी रात भगवान शिव ने तांडव नृत्य किया था। एक अन्य कथा के अनुसार, सृष्टि की रक्षा के लिए शिव जी ने हलाहल विष पीकर नीलकंठ नाम पाया था।"
     },
     "rituals": [
-      { "en": "Observing an all-night fast and vigil (Jagaran)", "hi": "रात भर उपवास रखना और जागरण करना" },
-      { "en": "Performing Shiva Linga Abhishekam with milk, honey, and water", "hi": "शिवलिंग का दूध, शहद और जल से अभिषेक करना" },
-      { "en": "Chanting the Panchakshari Mantra 'Om Namah Shivaya'", "hi": "'ॐ नमः शिवाय' मंत्र का जाप करना" }
+      {
+        "en": "Observing an all-night fast and vigil (Jagaran)",
+        "hi": "रात भर उपवास रखना और जागरण करना"
+      },
+      {
+        "en": "Performing Shiva Linga Abhishekam with milk, honey, and water",
+        "hi": "शिवलिंग का दूध, शहद और जल से अभिषेक करना"
+      },
+      {
+        "en": "Chanting the Panchakshari Mantra 'Om Namah Shivaya'",
+        "hi": "'ॐ नमः शिवाय' मंत्र का जाप करना"
+      }
     ],
     "muhurta": "12:09 AM to 01:01 AM (Nishita Kaal Puja)"
   },
   {
     "id": "holi",
-    "name": { "en": "Holi", "hi": "होली" },
+    "name": {
+      "en": "Holi",
+      "hi": "होली"
+    },
     "type": "festival",
     "date": "2026-03-03",
     "description": {
@@ -89,15 +128,27 @@
       "hi": "हिरण्यकशिपु की बहन होलिका भक्त प्रहलाद को जलाने के लिए अग्नि में बैठी थी। विष्णु कृपा से प्रहलाद बच गए और होलिका जलकर भस्म हो गई। इसी खुशी में होली मनाई जाती है।"
     },
     "rituals": [
-      { "en": "Lighting the Holika Dahan bonfire on the eve", "hi": "होली की पूर्व संध्या पर होलिका दहन करना" },
-      { "en": "Playing with dry gulal and colored water", "hi": "सूखे गुलाल और रंगों के साथ खेलना" },
-      { "en": "Preparing and sharing sweets like Gujiya", "hi": "गुझिया जैसी पारंपरिक मिठाइयां बनाना और बांटना" }
+      {
+        "en": "Lighting the Holika Dahan bonfire on the eve",
+        "hi": "होली की पूर्व संध्या पर होलिका दहन करना"
+      },
+      {
+        "en": "Playing with dry gulal and colored water",
+        "hi": "सूखे गुलाल और रंगों के साथ खेलना"
+      },
+      {
+        "en": "Preparing and sharing sweets like Gujiya",
+        "hi": "गुझिया जैसी पारंपरिक मिठाइयां बनाना और बांटना"
+      }
     ],
     "muhurta": "06:22 PM to 08:48 PM (Holika Dahan)"
   },
   {
     "id": "rama-navami",
-    "name": { "en": "Rama Navami", "hi": "राम नवमी" },
+    "name": {
+      "en": "Rama Navami",
+      "hi": "राम नवमी"
+    },
     "type": "festival",
     "date": "2026-03-27",
     "description": {
@@ -113,15 +164,27 @@
       "hi": "अयोध्या के राजा दशरथ और माता कौशल्या के पुत्र के रूप में जन्मे भगवान राम ने कर्तव्यपरायणता और आदर्श चरित्र का प्रदर्शन कर 'मर्यादा पुरुषोत्तम' का नाम पाया।"
     },
     "rituals": [
-      { "en": "Fasting and reading the Ramayana", "hi": "व्रत रखना और रामायण का पाठ करना" },
-      { "en": "Performing Ram Puja and Aarti at noon (birth hour)", "hi": "दोपहर में भगवान राम की विशेष पूजा और आरती करना" },
-      { "en": "Distributing sweet panakam and prasad", "hi": "पनाकम और चरणामृत का वितरण करना" }
+      {
+        "en": "Fasting and reading the Ramayana",
+        "hi": "व्रत रखना और रामायण का पाठ करना"
+      },
+      {
+        "en": "Performing Ram Puja and Aarti at noon (birth hour)",
+        "hi": "दोपहर में भगवान राम की विशेष पूजा और आरती करना"
+      },
+      {
+        "en": "Distributing sweet panakam and prasad",
+        "hi": "पनाकम और चरणामृत का वितरण करना"
+      }
     ],
     "muhurta": "11:13 AM to 01:42 PM"
   },
   {
     "id": "hanuman-jayanti",
-    "name": { "en": "Hanuman Jayanti", "hi": "हनुमान जयंती" },
+    "name": {
+      "en": "Hanuman Jayanti",
+      "hi": "हनुमान जयंती"
+    },
     "type": "festival",
     "date": "2026-04-02",
     "description": {
@@ -137,15 +200,27 @@
       "hi": "वायु देव के आशीर्वाद से माता अंजना और राजा केसरी के घर जन्मे हनुमान जी भगवान शिव के रुद्रावतार हैं, जिन्हें अपार बल और बुद्धि का वरदान प्राप्त था।"
     },
     "rituals": [
-      { "en": "Chanting the Hanuman Chalisa and Sundarkand", "hi": "हनुमान चालीसा और सुंदरकांड का पाठ करना" },
-      { "en": "Offering vermilion (Sindoor) to Hanuman's idol", "hi": "हनुमान जी की मूर्ति पर सिन्दूर का चोला चढ़ाना" },
-      { "en": "Offering Boondi laddu and bananas as prasad", "hi": "बूंदी के लड्डू और केले का भोग लगाना" }
+      {
+        "en": "Chanting the Hanuman Chalisa and Sundarkand",
+        "hi": "हनुमान चालीसा और सुंदरकांड का पाठ करना"
+      },
+      {
+        "en": "Offering vermilion (Sindoor) to Hanuman's idol",
+        "hi": "हनुमान जी की मूर्ति पर सिन्दूर का चोला चढ़ाना"
+      },
+      {
+        "en": "Offering Boondi laddu and bananas as prasad",
+        "hi": "बूंदी के लड्डू और केले का भोग लगाना"
+      }
     ],
     "muhurta": "05:48 AM to 08:30 AM"
   },
   {
     "id": "haryali-teej",
-    "name": { "en": "Haryali Teej", "hi": "हरियाली तीज" },
+    "name": {
+      "en": "Haryali Teej",
+      "hi": "हरियाली तीज"
+    },
     "type": "vrat",
     "date": "2026-07-21",
     "description": {
@@ -161,15 +236,27 @@
       "hi": "माता पार्वती ने भगवान शिव को पति रूप में पाने के लिए 108 जन्मों तक कठिन तपस्या की थी। आज के दिन ही शिव जी ने उन्हें अपनी अर्धांगिनी के रूप में स्वीकार किया था।"
     },
     "rituals": [
-      { "en": "Dressing in green sarees, applying henna (Mehendi)", "hi": "हरे रंग की साड़ी पहनना और हाथों में मेहंदी लगाना" },
-      { "en": "Setting up swings on trees and singing folk songs", "hi": "पेड़ों पर झूले डालना और सावन के लोकगीत गाना" },
-      { "en": "Observing Nirjala fast and worshipping Shiva-Parvati", "hi": "निर्जला व्रत रखकर शिव-पार्वती की पूजा करना" }
+      {
+        "en": "Dressing in green sarees, applying henna (Mehendi)",
+        "hi": "हरे रंग की साड़ी पहनना और हाथों में मेहंदी लगाना"
+      },
+      {
+        "en": "Setting up swings on trees and singing folk songs",
+        "hi": "पेड़ों पर झूले डालना और सावन के लोकगीत गाना"
+      },
+      {
+        "en": "Observing Nirjala fast and worshipping Shiva-Parvati",
+        "hi": "निर्जला व्रत रखकर शिव-पार्वती की पूजा करना"
+      }
     ],
     "muhurta": "06:15 AM to 08:45 AM"
   },
   {
     "id": "nag-panchami",
-    "name": { "en": "Nag Panchami", "hi": "नाग पंचमी" },
+    "name": {
+      "en": "Nag Panchami",
+      "hi": "नाग पंचमी"
+    },
     "type": "festival",
     "date": "2026-07-24",
     "description": {
@@ -185,15 +272,27 @@
       "hi": "मान्यता है कि इसी दिन भगवान कृष्ण ने यमुना नदी में कालिया नाग का मर्दन कर वृंदावन वासियों की रक्षा की थी।"
     },
     "rituals": [
-      { "en": "Offering milk to snake idols or pictures", "hi": "नाग देवता की मूर्ति या चित्र पर दूध अर्पित करना" },
-      { "en": "Drawing snake figures with charcoal or paste outside homes for protection", "hi": "सुरक्षा के लिए घर के मुख्य द्वार पर नाग की आकृति बनाना" },
-      { "en": "Chanting Nag Gayatri Mantra", "hi": "नाग गायत्री मंत्र का जाप करना" }
+      {
+        "en": "Offering milk to snake idols or pictures",
+        "hi": "नाग देवता की मूर्ति या चित्र पर दूध अर्पित करना"
+      },
+      {
+        "en": "Drawing snake figures with charcoal or paste outside homes for protection",
+        "hi": "सुरक्षा के लिए घर के मुख्य द्वार पर नाग की आकृति बनाना"
+      },
+      {
+        "en": "Chanting Nag Gayatri Mantra",
+        "hi": "नाग गायत्री मंत्र का जाप करना"
+      }
     ],
     "muhurta": "05:42 AM to 08:24 AM"
   },
   {
     "id": "guru-purnima",
-    "name": { "en": "Guru Purnima", "hi": "गुरु पूर्णिमा" },
+    "name": {
+      "en": "Guru Purnima",
+      "hi": "गुरु पूर्णिमा"
+    },
     "type": "festival",
     "date": "2026-07-29",
     "description": {
@@ -209,15 +308,27 @@
       "hi": "भगवान शिव ने इसी पूर्णिमा के दिन सप्तर्षियों को योग विज्ञान का ज्ञान देकर आदिगुरु के रूप में अवतरण लिया था।"
     },
     "rituals": [
-      { "en": "Performing Guru Puja and seeking their blessings", "hi": "गुरु पूजा करना और उनके पैर छूकर आशीर्वाद लेना" },
-      { "en": "Reading Vyasa's writings and scriptures", "hi": "वेदव्यास जी के ग्रंथों और धार्मिक पुस्तकों का अध्ययन करना" },
-      { "en": "Offering charity (Daan) to scholars and students", "hi": "विद्वानों और विद्यार्थियों को दान-दक्षिणा देना" }
+      {
+        "en": "Performing Guru Puja and seeking their blessings",
+        "hi": "गुरु पूजा करना और उनके पैर छूकर आशीर्वाद लेना"
+      },
+      {
+        "en": "Reading Vyasa's writings and scriptures",
+        "hi": "वेदव्यास जी के ग्रंथों और धार्मिक पुस्तकों का अध्ययन करना"
+      },
+      {
+        "en": "Offering charity (Daan) to scholars and students",
+        "hi": "विद्वानों और विद्यार्थियों को दान-दक्षिणा देना"
+      }
     ],
     "muhurta": "06:00 AM to 01:15 PM"
   },
   {
     "id": "raksha-bandhan",
-    "name": { "en": "Raksha Bandhan", "hi": "रक्षा बंधन" },
+    "name": {
+      "en": "Raksha Bandhan",
+      "hi": "रक्षा बंधन"
+    },
     "type": "festival",
     "date": "2026-08-28",
     "description": {
@@ -233,14 +344,23 @@
       "hi": "पौराणिक कथा के अनुसार, जब शिशुपाल वध के समय भगवान कृष्ण की उंगली कट गई थी, तब द्रौपदी ने अपनी साड़ी का पल्लू फाड़कर उनकी उंगली पर बांध दिया था। कृष्ण जी ने उन्हें चिरकाल तक रक्षा का वचन दिया था।"
     },
     "rituals": [
-      { "en": "Tying Rakhi thread and performing Aarti for the brother", "hi": "भाई की कलाई पर राखी बांधना और उनकी आरती उतारना" },
-      { "en": "Exchanging gifts and sharing traditional sweets", "hi": "उपहारों का आदान-प्रदान और मिठाई खिलाना" }
+      {
+        "en": "Tying Rakhi thread and performing Aarti for the brother",
+        "hi": "भाई की कलाई पर राखी बांधना और उनकी आरती उतारना"
+      },
+      {
+        "en": "Exchanging gifts and sharing traditional sweets",
+        "hi": "उपहारों का आदान-प्रदान और मिठाई खिलाना"
+      }
     ],
     "muhurta": "05:50 AM to 06:40 PM"
   },
   {
     "id": "janmashtami",
-    "name": { "en": "Krishna Janmashtami", "hi": "कृष्णा जन्माष्टमी" },
+    "name": {
+      "en": "Krishna Janmashtami",
+      "hi": "कृष्णा जन्माष्टमी"
+    },
     "type": "festival",
     "date": "2026-09-03",
     "description": {
@@ -256,15 +376,27 @@
       "hi": "मथुरा के कारागार में वासुदेव और देवकी के घर आधी रात को जन्मे श्री कृष्ण को कंस के प्रकोप से बचाने के लिए चमत्कारी रूप से यमुना पार गोकुल ले जाया गया था।"
     },
     "rituals": [
-      { "en": "Fasting until midnight (the hour of birth)", "hi": "आधी रात (जन्मोत्सव) तक व्रत रखना" },
-      { "en": "Decorating swings (Jhulas) for Baby Krishna (Ladoo Gopal)", "hi": "बाल गोपाल (लड्डू गोपाल) के लिए सुंदर झूले सजाना" },
-      { "en": "Dahi Handi human pyramid events on the next day", "hi": "अगले दिन दही-हांडी प्रतियोगिता का आयोजन करना" }
+      {
+        "en": "Fasting until midnight (the hour of birth)",
+        "hi": "आधी रात (जन्मोत्सव) तक व्रत रखना"
+      },
+      {
+        "en": "Decorating swings (Jhulas) for Baby Krishna (Ladoo Gopal)",
+        "hi": "बाल गोपाल (लड्डू गोपाल) के लिए सुंदर झूले सजाना"
+      },
+      {
+        "en": "Dahi Handi human pyramid events on the next day",
+        "hi": "अगले दिन दही-हांडी प्रतियोगिता का आयोजन करना"
+      }
     ],
     "muhurta": "11:58 PM to 12:44 AM (Midnight Puja)"
   },
   {
     "id": "ganesh-chaturthi",
-    "name": { "en": "Ganesh Chaturthi", "hi": "गणेश चतुर्थी" },
+    "name": {
+      "en": "Ganesh Chaturthi",
+      "hi": "गणेश चतुर्थी"
+    },
     "type": "festival",
     "date": "2026-09-15",
     "description": {
@@ -280,15 +412,27 @@
       "hi": "पार्वती जी ने पहरेदारी के लिए मिट्टी से गणेश जी की रचना की थी। अनजान वश शिव जी से युद्ध हुआ जिसमें उनका मस्तक कट गया। बाद में शिव जी ने गजमुख लगाकर उन्हें जीवित किया और प्रथम पूज्य होने का वरदान दिया।"
     },
     "rituals": [
-      { "en": "Installing clay idols of Ganesha at homes and Pandals", "hi": "घरों और पंडालों में मिट्टी की गणेश प्रतिमा स्थापित करना" },
-      { "en": "Offering Modaks (Ganesha's favorite sweet dumplings)", "hi": "गणेश जी को मोदक और दूर्वा का भोग लगाना" },
-      { "en": "Performing Visarjan (immersion) on Anant Chaturdashi", "hi": "अनंत चतुर्दशी के दिन प्रतिमा का विसर्जन करना" }
+      {
+        "en": "Installing clay idols of Ganesha at homes and Pandals",
+        "hi": "घरों और पंडालों में मिट्टी की गणेश प्रतिमा स्थापित करना"
+      },
+      {
+        "en": "Offering Modaks (Ganesha's favorite sweet dumplings)",
+        "hi": "गणेश जी को मोदक और दूर्वा का भोग लगाना"
+      },
+      {
+        "en": "Performing Visarjan (immersion) on Anant Chaturdashi",
+        "hi": "अनंत चतुर्दशी के दिन प्रतिमा का विसर्जन करना"
+      }
     ],
     "muhurta": "11:02 AM to 01:31 PM"
   },
   {
     "id": "diwali",
-    "name": { "en": "Diwali / Deepavali", "hi": "दिवाली / दीपावली" },
+    "name": {
+      "en": "Diwali / Deepavali",
+      "hi": "दिवाली / दीपावली"
+    },
     "type": "festival",
     "date": "2026-11-08",
     "description": {
@@ -304,9 +448,18 @@
       "hi": "भगवान राम, माता सीता और लक्ष्मण जी के १४ वर्ष के वनवास और रावण पर विजय पाकर अयोध्या लौटने की खुशी में वहां के निवासियों ने दीप जलाकर उनका स्वागत किया था।"
     },
     "rituals": [
-      { "en": "Lighting clay oil lamps (diyas) and candles around homes", "hi": "घरों के चारों ओर मिट्टी के दीये और मोमबत्तियां जलाना" },
-      { "en": "Performing Lakshmi Puja in the evening with family", "hi": "परिवार के साथ शाम को लक्ष्मी-गणेश पूजन करना" },
-      { "en": "Sharing sweets and dry fruits with friends and relatives", "hi": "मित्रों और रिश्तेदारों को मिठाइयां और उपहार भेंट करना" }
+      {
+        "en": "Lighting clay oil lamps (diyas) and candles around homes",
+        "hi": "घरों के चारों ओर मिट्टी के दीये और मोमबत्तियां जलाना"
+      },
+      {
+        "en": "Performing Lakshmi Puja in the evening with family",
+        "hi": "परिवार के साथ शाम को लक्ष्मी-गणेश पूजन करना"
+      },
+      {
+        "en": "Sharing sweets and dry fruits with friends and relatives",
+        "hi": "मित्रों और रिश्तेदारों को मिठाइयां और उपहार भेंट करना"
+      }
     ],
     "muhurta": "05:57 PM to 07:53 PM (Lakshmi Puja)"
   }

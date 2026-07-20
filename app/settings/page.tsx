@@ -4,12 +4,17 @@ import React from "react";
 import { useApp, CITIES } from "@/context/AppContext";
 import { useTheme } from "next-themes";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
-import { Settings, Globe, MapPin, Monitor, Sun, Moon, Info, ShieldAlert } from "lucide-react";
+import { Globe, MapPin, Monitor, Sun, Moon, Info, ChevronDown, MessageSquare, ShieldCheck, FileText, Code } from "lucide-react";
 import { cn } from "@/lib/utils";
+import SectionHeader from "@/components/shared/SectionHeader";
+import { useLanguage } from "@/hooks/useLanguage";
 
 export default function SettingsPage() {
   const { language, setLanguage, selectedLocation, setSelectedLocation } = useApp();
   const { theme, setTheme } = useTheme();
+  const { t } = useLanguage();
+
+  const isHindi = language === "hi";
 
   const themeOptions = [
     { id: "light", icon: Sun, label: { en: "Light", hi: "लाइट" } },
@@ -18,19 +23,15 @@ export default function SettingsPage() {
   ];
 
   return (
-    <div className="space-y-8 pb-20 animate-fade-in">
-      {/* Page Header */}
-      <div className="pt-2">
-        <span className="text-xs md:text-sm font-semibold text-primary/80 uppercase tracking-widest block">
-          User Preferences
-        </span>
-        <h1 className="text-3xl md:text-4xl font-black text-foreground mt-1 tracking-tight">
-          Settings • सेटिंग्स
-        </h1>
-        <p className="text-xs font-semibold text-muted-foreground uppercase tracking-wider mt-0.5">
-          Configure language, theme, and location calculations
-        </p>
-      </div>
+    <div className="space-y-6 md:space-y-8 pb-20 animate-fade-in">
+      {/* Reusable Section Header */}
+      <SectionHeader
+        title={{ en: t("settings.title"), hi: t("settings.title") }}
+        subtitle={{ en: t("settings.subtitle"), hi: t("settings.subtitle") }}
+        category={{ en: t("settings.category"), hi: t("settings.category") }}
+        language={language}
+        className="pt-2 shrink-0"
+      />
 
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6 items-start">
         {/* Settings Form Column */}
@@ -40,10 +41,10 @@ export default function SettingsPage() {
             <CardHeader className="pb-3">
               <CardTitle className="text-sm font-extrabold text-foreground flex items-center gap-2">
                 <Globe size={18} className="text-primary" />
-                <span>Language Selection • भाषा विकल्प</span>
+                <span>{t("settings.langSelection")}</span>
               </CardTitle>
               <CardDescription className="text-xs">
-                Select your preferred language for dates and festival names.
+                {t("settings.langSelectionDesc")}
               </CardDescription>
             </CardHeader>
             <CardContent className="p-6 pt-0 flex gap-3">
@@ -77,10 +78,10 @@ export default function SettingsPage() {
             <CardHeader className="pb-3">
               <CardTitle className="text-sm font-extrabold text-foreground flex items-center gap-2">
                 <MapPin size={18} className="text-primary" />
-                <span>Calculation Location • स्थान निर्धारण</span>
+                <span>{t("settings.locationSelection")}</span>
               </CardTitle>
               <CardDescription className="text-xs">
-                Sync daily Sunrise and Sunset math to your approximate timezone coordinates.
+                {t("settings.locationSelectionDesc")}
               </CardDescription>
             </CardHeader>
             <CardContent className="p-6 pt-0">
@@ -112,10 +113,10 @@ export default function SettingsPage() {
             <CardHeader className="pb-3">
               <CardTitle className="text-sm font-extrabold text-foreground flex items-center gap-2">
                 <Monitor size={18} className="text-primary" />
-                <span>Appearance Mode • थीम रूप</span>
+                <span>{t("settings.appearanceMode")}</span>
               </CardTitle>
               <CardDescription className="text-xs">
-                Switch application interface appearance colors.
+                {t("settings.appearanceModeDesc")}
               </CardDescription>
             </CardHeader>
             <CardContent className="p-6 pt-0 flex gap-2">
@@ -142,32 +143,102 @@ export default function SettingsPage() {
           </Card>
         </div>
 
-        {/* Info Column */}
+        {/* Info & Legal Section Column */}
         <div className="space-y-6">
           <Card className="rounded-3xl border-border shadow-2xs bg-white dark:bg-card/50">
             <CardHeader className="pb-3">
               <CardTitle className="text-sm font-extrabold text-foreground flex items-center gap-2">
                 <Info size={18} className="text-primary" />
-                <span>About Panchang</span>
+                <span>{t("settings.aboutTitle")}</span>
               </CardTitle>
             </CardHeader>
             <CardContent className="p-6 pt-0 text-xs font-semibold text-muted-foreground leading-relaxed space-y-4">
               <p>
-                Panchang is a modern bilingual Hindu & International Calendar. It blends astronomical lunar calculations (Tithi, Paksha, Maas) with standard Gregorian layouts.
+                {t("settings.aboutDesc")}
               </p>
+              
               <div className="space-y-1 bg-muted/50 p-3 rounded-2xl border border-border">
                 <div className="flex justify-between">
-                  <span>Version</span>
-                  <span className="font-extrabold text-foreground">1.0.0-MVP</span>
+                  <span>{t("settings.version")}</span>
+                  <span className="font-extrabold text-foreground">1.0.0-PROD</span>
                 </div>
                 <div className="flex justify-between">
-                  <span>License</span>
+                  <span>{t("settings.license")}</span>
                   <span className="font-extrabold text-foreground">MIT Commercial</span>
                 </div>
                 <div className="flex justify-between">
-                  <span>Developer Team</span>
+                  <span>{t("settings.developerTeam")}</span>
                   <span className="font-extrabold text-foreground">Advanced Agentic Coding</span>
                 </div>
+              </div>
+            </CardContent>
+          </Card>
+
+          {/* Legal Accordion card */}
+          <Card className="rounded-3xl border-border shadow-2xs bg-white dark:bg-card/50">
+            <CardContent className="p-5 space-y-4">
+              {/* Privacy Policy */}
+              <details className="group border-b border-border/60 pb-3 [&_summary::-webkit-details-marker]:hidden">
+                <summary className="flex justify-between items-center font-bold text-xs cursor-pointer select-none text-foreground outline-hidden py-1">
+                  <span className="flex items-center gap-2">
+                    <ShieldCheck size={14} className="text-primary" />
+                    {isHindi ? "गोपनीयता नीति" : "Privacy Policy"}
+                  </span>
+                  <ChevronDown size={14} className="transition-transform duration-200 group-open:rotate-180 text-muted-foreground/60" />
+                </summary>
+                <div className="mt-2.5 text-[11px] text-muted-foreground leading-relaxed font-semibold">
+                  {isHindi
+                    ? "हम कोई भी व्यक्तिगत डेटा एकत्र नहीं करते हैं। आपकी थीम, भाषा और स्थान विवरण आपके डिवाइस पर लोकल स्टोरेज (LocalStorage) में सुरक्षित रूप से सहेजे जाते हैं।"
+                    : "We do not collect any personal data. Your theme, language, and calculations location coordinates are stored locally on your device inside LocalStorage."}
+                </div>
+              </details>
+
+              {/* Terms of Service */}
+              <details className="group border-b border-border/60 pb-3 [&_summary::-webkit-details-marker]:hidden">
+                <summary className="flex justify-between items-center font-bold text-xs cursor-pointer select-none text-foreground outline-hidden py-1">
+                  <span className="flex items-center gap-2">
+                    <FileText size={14} className="text-primary" />
+                    {isHindi ? "सेवा की शर्तें" : "Terms of Service"}
+                  </span>
+                  <ChevronDown size={14} className="transition-transform duration-200 group-open:rotate-180 text-muted-foreground/60" />
+                </summary>
+                <div className="mt-2.5 text-[11px] text-muted-foreground leading-relaxed font-semibold">
+                  {isHindi
+                    ? "यह पंचांग एप्लिकेशन केवल व्यक्तिगत और धार्मिक मार्गदर्शन के लिए 'जैसा है' रूप में प्रदान किया गया है। पंचांगीय गणनाएँ मानक गणितीय सूत्रों पर आधारित हैं।"
+                    : "This application is provided 'as is' for personal guidance only. Astronomical lunar math is calculated using standard Vedic formulas and local geographic coordinate mappings."}
+                </div>
+              </details>
+
+              {/* Feedback channels */}
+              <details className="group border-b border-border/60 pb-3 [&_summary::-webkit-details-marker]:hidden">
+                <summary className="flex justify-between items-center font-bold text-xs cursor-pointer select-none text-foreground outline-hidden py-1">
+                  <span className="flex items-center gap-2">
+                    <MessageSquare size={14} className="text-primary" />
+                    {isHindi ? "प्रतिक्रिया व सहायता" : "Feedback & Support"}
+                  </span>
+                  <ChevronDown size={14} className="transition-transform duration-200 group-open:rotate-180 text-muted-foreground/60" />
+                </summary>
+                <div className="mt-2.5 text-[11px] text-muted-foreground leading-relaxed font-semibold">
+                  {isHindi
+                    ? "त्रुटि रिपोर्ट, सुझाव या प्रश्नों के लिए कृपया support@panchang.dev पर संपर्क करें।"
+                    : "For bug reports, feature suggestions, or general queries, please contact our support team at support@panchang.dev."}
+                </div>
+              </details>
+
+              {/* GitHub Link */}
+              <div className="flex items-center justify-between font-bold text-xs text-foreground py-1">
+                <span className="flex items-center gap-2">
+                  <Code size={14} className="text-primary" />
+                  {isHindi ? "गीथूब रिपॉजिटरी" : "GitHub Repository"}
+                </span>
+                <a
+                  href="https://github.com/pagalpan/Panchang"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-[10px] font-bold bg-primary/10 text-primary border border-primary/20 px-2 py-1 rounded-lg hover:bg-primary/20 transition-all"
+                >
+                  {isHindi ? "देखें" : "View Source"}
+                </a>
               </div>
             </CardContent>
           </Card>

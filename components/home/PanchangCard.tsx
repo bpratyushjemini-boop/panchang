@@ -1,36 +1,11 @@
 "use client";
 
-import React from "react";
+import React, { useMemo } from "react";
 import { Card, CardContent } from "@/components/ui/card";
 import { Sun, Sunset, Compass, CalendarRange } from "lucide-react";
-
-interface PanchangData {
-  tithi: string;
-  tithiHindi: string;
-  tithiEndTime: string;
-  paksha: string;
-  pakshaHindi: string;
-  maas: string;
-  maasHindi: string;
-  samvatVikram: number;
-  samvatShaka: number;
-  sunrise: string;
-  sunset: string;
-}
-
-const MOCK_PANCHANG: PanchangData = {
-  tithi: "Shukla Saptami (7th)",
-  tithiHindi: "शुक्ल पक्ष - सप्तमी (७)",
-  tithiEndTime: "04:32 PM",
-  paksha: "Shukla (Waxing)",
-  pakshaHindi: "शुक्ल पक्ष",
-  maas: "Shravana",
-  maasHindi: "श्रावण",
-  samvatVikram: 2083,
-  samvatShaka: 1948,
-  sunrise: "05:38 AM",
-  sunset: "07:19 PM",
-};
+import { useLanguage } from "@/hooks/useLanguage";
+import { useApp } from "@/context/AppContext";
+import { calculatePanchang } from "@/utils/panchang";
 
 /** Reusable stat block for the bottom grid */
 function MiniStat({
@@ -49,7 +24,7 @@ function MiniStat({
         <span className="text-[10px] text-muted-foreground font-semibold uppercase tracking-[0.08em] block leading-none">
           {label}
         </span>
-        <span className="text-xs font-bold text-foreground mt-1 block leading-none">
+        <span className="text-xs font-bold text-foreground mt-1 block leading-none select-text">
           {value}
         </span>
       </div>
@@ -58,13 +33,22 @@ function MiniStat({
 }
 
 export default function PanchangCard() {
+  const { selectedDate, selectedLocation } = useApp();
+  const { t, language } = useLanguage();
+  const isHindi = language === "hi";
+
+  // Calculate live panchang data from the engine for the selected date and city coordinates
+  const panchang = useMemo(() => {
+    return calculatePanchang(selectedDate, selectedLocation);
+  }, [selectedDate, selectedLocation]);
+
   return (
-    <Card className="rounded-3xl border-primary/15 bg-linear-to-b from-primary/4 to-transparent dark:from-primary/8 dark:to-transparent shadow-subtle overflow-hidden animate-slide-up">
+    <Card className="rounded-3xl border-primary/15 bg-linear-to-b from-primary/4 to-transparent dark:from-primary/8 dark:to-transparent shadow-subtle overflow-hidden animate-slide-up select-none">
       {/* Section Label */}
       <div className="px-6 pt-5 pb-1">
-        <h2 className="text-[11px] font-bold text-primary uppercase tracking-[0.14em] flex items-center gap-1.5">
+        <h2 className="text-[11px] font-bold text-primary uppercase tracking-[0.14em] flex items-center gap-1.5 animate-pulse">
           <Compass size={13} strokeWidth={2.2} />
-          Today's Panchang • आज का पंचांग
+          {t("home.todayPanchang")}
         </h2>
       </div>
 
@@ -72,38 +56,43 @@ export default function PanchangCard() {
         {/* Core Lunar Parameters */}
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-5">
           <div className="space-y-1.5">
-            <span className="text-[10px] font-semibold text-muted-foreground uppercase tracking-[0.08em] block">
-              Tithi / तिथि
+            <span className="text-[10px] font-bold text-muted-foreground uppercase tracking-[0.08em] block">
+              {t("home.tithi")}
             </span>
-            <p className="text-[17px] font-extrabold text-foreground leading-snug">
-              {MOCK_PANCHANG.tithi}
+            <p className="text-[17px] font-extrabold text-foreground leading-snug select-text">
+              {isHindi ? panchang.tithi.hindiName : panchang.tithi.name}
             </p>
-            <span className="text-[10px] text-muted-foreground font-medium block leading-relaxed">
-              {MOCK_PANCHANG.tithiHindi} · Ends at {MOCK_PANCHANG.tithiEndTime}
+            <span className="text-[10px] text-muted-foreground font-medium block leading-relaxed select-text">
+              {isHindi 
+                ? `समाप्ति समय: ${panchang.tithi.endTime || "--:--"}` 
+                : `Ends at ${panchang.tithi.endTime || "--:--"}`}
             </span>
           </div>
 
           <div className="space-y-1.5">
-            <span className="text-[10px] font-semibold text-muted-foreground uppercase tracking-[0.08em] block">
-              Maas / मास
+            <span className="text-[10px] font-bold text-muted-foreground uppercase tracking-[0.08em] block">
+              {t("home.maas")}
             </span>
-            <p className="text-[17px] font-extrabold text-foreground leading-snug">
-              {MOCK_PANCHANG.maas}
+            <p className="text-[17px] font-extrabold text-foreground leading-snug select-text">
+              {isHindi ? panchang.maas.hindiName : panchang.maas.name}
             </p>
             <span className="text-[10px] text-muted-foreground font-medium block">
-              {MOCK_PANCHANG.maasHindi}
+              {isHindi ? "वैदिक मास" : "Vedic Month"}
             </span>
           </div>
 
           <div className="space-y-1.5">
-            <span className="text-[10px] font-semibold text-muted-foreground uppercase tracking-[0.08em] block">
-              Paksha / पक्ष
+            <span className="text-[10px] font-bold text-muted-foreground uppercase tracking-[0.08em] block">
+              {t("home.paksha")}
             </span>
-            <p className="text-[17px] font-extrabold text-foreground leading-snug">
-              {MOCK_PANCHANG.paksha}
+            <p className="text-[17px] font-extrabold text-foreground leading-snug select-text flex items-center gap-1.5">
+              <span className="text-lg">{panchang.lunarPhase.icon}</span>
+              <span>{isHindi ? panchang.paksha.hindiName : `${panchang.paksha.name} Paksha`}</span>
             </p>
-            <span className="text-[10px] text-muted-foreground font-medium block">
-              {MOCK_PANCHANG.pakshaHindi}
+            <span className="text-[10px] text-muted-foreground font-medium block select-text leading-relaxed">
+              {isHindi 
+                ? `${panchang.lunarPhase.name.hi} (${panchang.lunarPhase.illumination}% प्रकाशित)` 
+                : `${panchang.lunarPhase.name.en} (${panchang.lunarPhase.illumination}% illuminated)`}
             </span>
           </div>
         </div>
@@ -115,23 +104,23 @@ export default function PanchangCard() {
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-y-4 gap-x-3">
           <MiniStat
             icon={<Sun size={16} className="text-amber-500 stroke-[2px]" />}
-            label="Sunrise"
-            value={MOCK_PANCHANG.sunrise}
+            label={t("home.sunrise")}
+            value={panchang.sunrise}
           />
           <MiniStat
             icon={<Sunset size={16} className="text-orange-500 stroke-[2px]" />}
-            label="Sunset"
-            value={MOCK_PANCHANG.sunset}
+            label={t("home.sunset")}
+            value={panchang.sunset}
           />
           <MiniStat
             icon={<CalendarRange size={16} className="text-primary stroke-[2px]" />}
-            label="Vikram Samvat"
-            value={MOCK_PANCHANG.samvatVikram}
+            label={t("home.vikramSamvat")}
+            value={panchang.samvat.vikram}
           />
           <MiniStat
             icon={<CalendarRange size={16} className="text-muted-foreground stroke-[2px]" />}
-            label="Shaka Samvat"
-            value={MOCK_PANCHANG.samvatShaka}
+            label={t("home.shakaSamvat")}
+            value={panchang.samvat.shaka}
           />
         </div>
       </CardContent>

@@ -1,35 +1,47 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useMemo } from "react";
 import { format } from "date-fns";
-import { Calendar } from "lucide-react";
+import { Calendar, Bookmark } from "lucide-react";
+import Logo from "@/components/Logo";
+import { useLanguage } from "@/hooks/useLanguage";
+import { useApp } from "@/context/AppContext";
 
 export default function Header() {
-  const [currentDate, setCurrentDate] = useState<Date | null>(null);
+  const { t, language } = useLanguage();
+  const { selectedDate, bookmarks, toggleBookmark } = useApp();
+  const isHindi = language === "hi";
 
-  useEffect(() => {
-    setCurrentDate(new Date(2026, 6, 21));
-  }, []);
+  const dateStr = useMemo(() => {
+    const y = selectedDate.getFullYear();
+    const m = (selectedDate.getMonth() + 1).toString().padStart(2, "0");
+    const d = selectedDate.getDate().toString().padStart(2, "0");
+    return `${y}-${m}-${d}`;
+  }, [selectedDate]);
+
+  const isBookmarked = bookmarks.includes(dateStr);
 
   const getGreeting = () => {
     const hours = new Date().getHours();
-    if (hours < 12) return "Good Morning";
-    if (hours < 17) return "Good Afternoon";
-    return "Good Evening";
+    if (hours < 12) return t("home.greetingMorning");
+    if (hours < 17) return t("home.greetingAfternoon");
+    return t("home.greetingEvening");
   };
 
-  const formattedDate = currentDate
-    ? format(currentDate, "EEEE, MMMM dd, yyyy")
-    : "";
+  const formattedDate = useMemo(() => {
+    return format(selectedDate, "EEEE, MMMM dd, yyyy");
+  }, [selectedDate]);
+
+  const formattedShortDate = useMemo(() => {
+    return format(selectedDate, "EEEE, dd MMMM");
+  }, [selectedDate]);
 
   return (
-    <header className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pt-2 pb-2 animate-fade-in">
+    <header className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pt-2 pb-2 animate-fade-in select-none">
       {/* Mobile Branding & Desktop Greetings */}
       <div className="flex items-center gap-3.5">
         {/* App logo — mobile only */}
-        <div className="w-11 h-11 rounded-2xl bg-primary/10 flex items-center justify-center text-xl md:hidden select-none shadow-subtle">
-          🕉️
-        </div>
+        <Logo size={44} className="rounded-2xl bg-primary/10 p-1 md:hidden shadow-subtle" priority />
         <div>
           <h1 className="text-xl font-extrabold text-foreground md:hidden tracking-tight leading-none">
             Panchang
@@ -38,22 +50,29 @@ export default function Header() {
             {getGreeting()} ✨
           </h2>
           <p className="text-[11px] font-semibold text-muted-foreground uppercase tracking-[0.1em] mt-1.5">
-            {currentDate
-              ? format(currentDate, "EEEE, dd MMMM")
-              : "Personal Vedic Calendar"}
+            {formattedShortDate}
           </p>
         </div>
       </div>
 
-      {/* Date Indicator Pill */}
-      {formattedDate ? (
-        <div className="flex items-center gap-2 px-4 py-2 bg-white dark:bg-card border border-border rounded-full text-xs font-semibold text-foreground w-fit select-none shadow-subtle">
+      {/* Date Indicator & Bookmark Toggler */}
+      <div className="flex items-center gap-2">
+        <div className="flex items-center gap-2 px-4 py-2 bg-white dark:bg-card border border-border rounded-full text-xs font-semibold text-foreground shadow-subtle">
           <Calendar size={14} className="text-primary shrink-0" />
-          <time dateTime="2026-07-21">{formattedDate}</time>
+          <time dateTime={dateStr}>{formattedDate}</time>
         </div>
-      ) : (
-        <div className="h-9 w-48 bg-muted/60 rounded-full animate-pulse" />
-      )}
+        <button
+          onClick={() => toggleBookmark(dateStr)}
+          aria-label={isBookmarked ? "Remove Bookmark" : "Bookmark Date"}
+          className={`p-2 rounded-full border transition-all duration-300 active:scale-90 cursor-pointer ${
+            isBookmarked
+              ? "bg-primary/10 text-primary border-primary/20"
+              : "bg-white dark:bg-card border-border hover:bg-muted text-muted-foreground"
+          }`}
+        >
+          <Bookmark size={14} className={isBookmarked ? "fill-primary" : ""} />
+        </button>
+      </div>
     </header>
   );
 }

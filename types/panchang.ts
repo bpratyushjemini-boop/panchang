@@ -38,6 +38,20 @@ export interface Location {
   timezone: string; // e.g. "Asia/Kolkata"
 }
 
+export interface LunarPhase {
+  name: { en: string; hi: string };
+  illumination: number; // 0 to 100
+  icon: string;
+}
+
+export interface ChoghadiyaInterval {
+  name: { en: string; hi: string };
+  type: "auspicious" | "neutral" | "inauspicious";
+  start: string;
+  end: string;
+  ruler: { en: string; hi: string };
+}
+
 export interface PanchangData {
   date: string; // ISO Date String YYYY-MM-DD
   tithi: PanchangTerm;
@@ -54,6 +68,11 @@ export interface PanchangData {
   moonSign: Rashi;
   samvat: Samvat;
   muhurtas: TimeRange[];
+  lunarPhase: LunarPhase;
+  choghadiyas: {
+    day: ChoghadiyaInterval[];
+    night: ChoghadiyaInterval[];
+  };
 }
 
 export interface Festival {
@@ -67,4 +86,21 @@ export interface Festival {
   pujaVidhi?: Translation;
   muhurta?: string;
   color?: string; // Hex color for custom badges
+  story?: Translation;
 }
+
+export interface PanchangDay {
+  date: string; // YYYY-MM-DD
+  tithi: string;
+  tithiHindi: string;
+  paksha: string;
+  maas: string;
+  festival: string | null;
+}
+
+export interface Month {
+  index: number; // 0-11
+  name: Translation;
+  days: PanchangDay[];
+}
+

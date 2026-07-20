@@ -7,9 +7,10 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Calendar as CalendarIcon, Sun, Moon, Compass, Star } from "lucide-react";
 import { cn } from "@/lib/utils";
 import Link from "next/link";
-
-// Load placeholder JSON data
-import placeholderData from "@/data/panchang-placeholder.json";
+import { useLanguage } from "@/hooks/useLanguage";
+import { useApp } from "@/context/AppContext";
+import { calculatePanchang } from "@/utils/panchang";
+import { getFestivalsForDate } from "@/utils/festivals";
 
 interface DayData {
   date: string;
@@ -23,6 +24,9 @@ interface DayData {
 export default function PanchangCalendar() {
   const [selectedDate, setSelectedDate] = useState<Date>(() => new Date(2026, 6, 21)); // Reference: July 21, 2026
   const [month, setMonth] = useState<Date>(() => new Date(2026, 6, 1)); // Start view in July 2026
+  const { t, language } = useLanguage();
+  const { selectedLocation } = useApp();
+  const isHindi = language === "hi";
 
   // Fetch data matching selected date (YYYY-MM-DD)
   const selectedDayData = useMemo<DayData | null>(() => {
@@ -32,29 +36,35 @@ export default function PanchangCalendar() {
     const d = selectedDate.getDate().toString().padStart(2, "0");
     const dateStr = `${y}-${m}-${d}`;
     
-    const found = placeholderData.find((item) => item.date === dateStr);
-    if (found) {
-      return found as DayData;
-    }
+    const panchang = calculatePanchang(selectedDate, selectedLocation);
+    const festivals = getFestivalsForDate(selectedDate, selectedLocation);
     
-    // Generative fallback if date is outside explicit JSON mockup scope
-    const isShukla = selectedDate.getDate() % 30 <= 15;
     return {
       date: dateStr,
-      tithi: isShukla ? `Shukla Saptami (${selectedDate.getDate() % 15})` : `Krishna Ashtami (${selectedDate.getDate() % 15})`,
-      tithiHindi: isShukla ? "शुक्ल पक्ष - सप्तमी" : "कृष्ण पक्ष - अष्टमी",
-      paksha: isShukla ? "Shukla" : "Krishna",
-      maas: selectedDate.getMonth() === 6 ? "Shravana" : "Ashadha",
-      festival: null
+      tithi: panchang.tithi.name,
+      tithiHindi: panchang.tithi.hindiName,
+      paksha: panchang.paksha.name,
+      maas: panchang.maas.name,
+      festival: festivals[0]?.name[language] || null
     };
-  }, [selectedDate]);
+  }, [selectedDate, selectedLocation, language]);
 
-  // Extract dates that have active festivals to highlight them on the calendar
+  // Extract dates in the currently viewed month that have active festivals dynamically
   const festivalDates = useMemo<Date[]>(() => {
-    return placeholderData
-      .filter((item) => item.festival !== null)
-      .map((item) => parseISO(item.date));
-  }, []);
+    const list: Date[] = [];
+    const year = month.getFullYear();
+    const monthIndex = month.getMonth();
+    const daysInMonth = new Date(year, monthIndex + 1, 0).getDate();
+
+    for (let day = 1; day <= daysInMonth; day++) {
+      const testDate = new Date(year, monthIndex, day, 12, 0, 0, 0);
+      const fests = getFestivalsForDate(testDate, selectedLocation);
+      if (fests.length > 0) {
+        list.push(testDate);
+      }
+    }
+    return list;
+  }, [month, selectedLocation]);
 
   const handleMonthChange = (newMonth: Date) => {
     setMonth(newMonth);
@@ -171,11 +181,11 @@ export default function PanchangCalendar() {
           <div className="flex items-center gap-4 pt-4 mt-2 border-t border-border/80 text-[10px] md:text-xs text-muted-foreground font-semibold w-full justify-center">
             <div className="flex items-center gap-1.5">
               <span className="w-2.5 h-2.5 rounded-full bg-primary block" />
-              <span>Festival / Vrat Day</span>
+              <span>{t("calendar.legendFestival")}</span>
             </div>
             <div className="flex items-center gap-1.5">
               <span className="w-2.5 h-2.5 rounded-full border border-primary block" />
-              <span>Today's Date</span>
+              <span>{t("calendar.legendToday")}</span>
             </div>
           </div>
         </CardContent>
@@ -188,7 +198,7 @@ export default function PanchangCalendar() {
           <div>
             <span className="text-xs font-bold text-primary uppercase tracking-widest flex items-center gap-1.5">
               <CalendarIcon size={14} />
-              Selected Date details • दिनांक जानकारी
+              {t("calendar.detailsTitle")}
             </span>
             <h3 className="text-lg md:text-xl font-black text-foreground mt-2 leading-tight">
               {format(selectedDate, "EEEE, MMMM dd, yyyy")}
@@ -203,13 +213,13 @@ export default function PanchangCalendar() {
                 <div className="space-y-1">
                   <span className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest block flex items-center gap-1.5">
                     <Compass size={12} className="text-primary" />
-                    Tithi / तिथि
+                    {t("home.tithi")}
                   </span>
                   <p className="text-base font-extrabold text-foreground leading-tight mt-1.5">
-                    {selectedDayData.tithi}
+                    {isHindi ? selectedDayData.tithiHindi : selectedDayData.tithi}
                   </p>
                   <span className="text-[10px] text-muted-foreground font-semibold block mt-0.5">
-                    {selectedDayData.tithiHindi}
+                    {isHindi ? selectedDayData.tithi : selectedDayData.tithiHindi}
                   </span>
                 </div>
 
@@ -217,13 +227,13 @@ export default function PanchangCalendar() {
                 <div className="space-y-1">
                   <span className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest block flex items-center gap-1.5">
                     <Moon size={12} className="text-indigo-500" />
-                    Paksha / पक्ष
+                    {t("home.paksha")}
                   </span>
                   <p className="text-base font-extrabold text-foreground leading-tight mt-1.5">
-                    {selectedDayData.paksha} Paksha
+                    {selectedDayData.paksha}
                   </p>
                   <span className="text-[10px] text-muted-foreground font-semibold block mt-0.5">
-                    {selectedDayData.paksha === "Shukla" ? "Waxing (Bright Half)" : "Waning (Dark Half)"}
+                    {selectedDayData.paksha === "Shukla" ? t("calendar.pakshaWaxing") : t("calendar.pakshaWaning")}
                   </span>
                 </div>
 
@@ -231,13 +241,13 @@ export default function PanchangCalendar() {
                 <div className="space-y-1">
                   <span className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest block flex items-center gap-1.5">
                     <Sun size={12} className="text-amber-500" />
-                    Maas / हिंदू मास
+                    {t("home.maas")}
                   </span>
                   <p className="text-base font-extrabold text-foreground leading-tight mt-1.5">
-                    {selectedDayData.maas} Month
+                    {selectedDayData.maas}
                   </p>
                   <span className="text-[10px] text-muted-foreground font-semibold block mt-0.5">
-                    Vedic Lunar month
+                    {isHindi ? "वैदिक चंद्र मास" : "Vedic Lunar month"}
                   </span>
                 </div>
               </div>
@@ -247,7 +257,7 @@ export default function PanchangCalendar() {
                 <div className="pt-4 border-t border-border/50">
                   <span className="text-[10px] font-bold text-primary uppercase tracking-widest flex items-center gap-1.5">
                     <Star size={12} className="text-primary fill-primary" />
-                    Festival / Vrat on this day • पर्व / व्रत
+                    {t("home.todayFestival")}
                   </span>
                   <div className="mt-2 p-3 bg-primary/5 dark:bg-primary/10 border border-primary/15 rounded-2xl w-fit">
                     <p className="text-sm font-black text-primary leading-none">
@@ -262,7 +272,7 @@ export default function PanchangCalendar() {
                   href={`/calendar/${selectedDayData.date}`}
                   className="w-full py-2.5 px-4 bg-primary text-primary-foreground font-bold text-xs rounded-xl hover:shadow-md transition-all duration-300 flex items-center justify-center gap-1.5 active:scale-95 cursor-pointer text-center"
                 >
-                  View Full Day Details • विस्तृत विवरण
+                  {t("calendar.viewFullDetails")}
                 </Link>
               </div>
             </CardContent>

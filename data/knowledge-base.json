@@ -1,0 +1,70 @@
+{
+  "tithis": [
+    { "name": "Pratipada", "number": 1, "meaning": "The first lunar day. It marks new beginnings. Suitable for starting new ventures and spiritual practices.", "deity": "Agni (Fire God)" },
+    { "name": "Dwitiya", "number": 2, "meaning": "The second lunar day. Associated with Brahma and Ashwini Kumaras. Good for travel and artistic pursuits.", "deity": "Brahma" },
+    { "name": "Tritiya", "number": 3, "meaning": "The third lunar day. Considered auspicious for celebrations. Associated with Gauri (Parvati).", "deity": "Gauri" },
+    { "name": "Chaturthi", "number": 4, "meaning": "The fourth lunar day. Dedicated to Lord Ganesha. Vinayaka Chaturthi falls on this tithi.", "deity": "Ganesha" },
+    { "name": "Panchami", "number": 5, "meaning": "The fifth lunar day. Associated with Nag Puja (serpent worship). Vasant Panchami celebrates Saraswati.", "deity": "Nagas / Saraswati" },
+    { "name": "Shashthi", "number": 6, "meaning": "The sixth lunar day. Dedicated to Skanda (Kartikeya). Chhath Puja is linked to this tithi.", "deity": "Kartikeya" },
+    { "name": "Saptami", "number": 7, "meaning": "The seventh lunar day. Associated with Surya (Sun God). Considered auspicious for solar worship.", "deity": "Surya" },
+    { "name": "Ashtami", "number": 8, "meaning": "The eighth lunar day. Dedicated to Durga and Krishna. Janmashtami and Durga Ashtami fall on this tithi.", "deity": "Durga / Krishna" },
+    { "name": "Navami", "number": 9, "meaning": "The ninth lunar day. Associated with Rama and Durga. Ram Navami is celebrated on this day.", "deity": "Rama / Durga" },
+    { "name": "Dashami", "number": 10, "meaning": "The tenth lunar day. Marks victory of good over evil. Dussehra (Vijayadashami) falls on this tithi.", "deity": "Dharmaraja" },
+    { "name": "Ekadashi", "number": 11, "meaning": "The eleventh lunar day. Most sacred for fasting. Dedicated to Lord Vishnu. There are 24 Ekadashis in a year, each with a unique name and story.", "deity": "Vishnu" },
+    { "name": "Dwadashi", "number": 12, "meaning": "The twelfth lunar day. Marks the end of Ekadashi fasting. Associated with Vishnu worship.", "deity": "Vishnu" },
+    { "name": "Trayodashi", "number": 13, "meaning": "The thirteenth lunar day. Pradosh Vrat (dedicated to Shiva) is observed on this tithi.", "deity": "Shiva" },
+    { "name": "Chaturdashi", "number": 14, "meaning": "The fourteenth lunar day. Shivratri falls on Krishna Chaturdashi. Considered powerful for Shiva worship.", "deity": "Shiva" },
+    { "name": "Purnima", "number": 15, "meaning": "The full moon day. Marks the end of Shukla Paksha. Celebrated with Satyanarayan Puja, Guru Purnima, and other festivals.", "deity": "Chandra (Moon)" },
+    { "name": "Amavasya", "number": 30, "meaning": "The new moon day. Marks the end of Krishna Paksha. Considered significant for Pitru Tarpan (ancestral rites) and Shani worship.", "deity": "Pitru Devata" }
+  ],
+  "pakshas": [
+    { "name": "Shukla Paksha", "meaning": "The bright fortnight — the 15-day period from Amavasya (new moon) to Purnima (full moon). The moon waxes (grows brighter) during this period. It is considered auspicious for new beginnings, growth, and positive endeavors.", "moonPhase": "Waxing (growing)" },
+    { "name": "Krishna Paksha", "meaning": "The dark fortnight — the 15-day period from Purnima (full moon) to Amavasya (new moon). The moon wanes (decreases) during this period. It is associated with introspection, detachment, and completing existing tasks.", "moonPhase": "Waning (decreasing)" }
+  ],
+  "months": [
+    { "name": "Chaitra", "gregorian": "March–April", "significance": "First month of the Hindu calendar. Hindu New Year (Gudi Padwa, Ugadi) begins. Ram Navami is celebrated. Season: Vasanta (Spring)." },
+    { "name": "Vaishakha", "gregorian": "April–May", "significance": "Associated with Akshaya Tritiya, Parshuram Jayanti, and Buddha Purnima. Season: Grishma (Summer begins)." },
+    { "name": "Jyeshtha", "gregorian": "May–June", "significance": "Nirjala Ekadashi (strictest Ekadashi fast) and Vat Savitri Vrat fall in this month. Season: Grishma (Summer)." },
+    { "name": "Ashadha", "gregorian": "June–July", "significance": "Devshayani Ekadashi — Lord Vishnu enters cosmic sleep (Chaturmas begins). Guru Purnima. Season: Varsha (Monsoon begins)." },
+    { "name": "Shravana", "gregorian": "July–August", "significance": "The holiest month for Shiva worship. Every Monday (Shravan Somvar) is auspicious. Nag Panchami, Raksha Bandhan. Season: Varsha (Monsoon)." },
+    { "name": "Bhadrapada", "gregorian": "August–September", "significance": "Krishna Janmashtami, Ganesh Chaturthi, Hartalika Teej, and Anant Chaturdashi. Season: Varsha (Monsoon ends)." },
+    { "name": "Ashwin", "gregorian": "September–October", "significance": "Sharad Navratri (9 nights of Durga worship), Dussehra (Vijayadashami), Sharad Purnima. Season: Sharad (Autumn)." },
+    { "name": "Kartik", "gregorian": "October–November", "significance": "Diwali, Govardhan Puja, Bhai Dooj, Chhath Puja, Dev Prabodhini (Devuthani) Ekadashi — Vishnu awakens. Season: Hemanta (Early Winter)." },
+    { "name": "Margashirsha", "gregorian": "November–December", "significance": "Considered Lord Krishna's favorite month (Bhagavad Gita reference). Geeta Jayanti. Season: Hemanta (Early Winter)." },
+    { "name": "Pausha", "gregorian": "December–January", "significance": "Makar Sankranti/Pongal (Sun's transition into Capricorn). Putrada Ekadashi. Season: Shishira (Winter)." },
+    { "name": "Magha", "gregorian": "January–February", "significance": "Vasant Panchami (Saraswati Puja), Maha Shivratri. Bathing in Triveni Sangam at Prayagraj during Magh Mela. Season: Shishira (Winter)." },
+    { "name": "Phalguna", "gregorian": "February–March", "significance": "Holi (Festival of Colors), Holika Dahan. The last month of the Hindu calendar. Season: Vasanta (Spring begins)." }
+  ],
+  "nakshatras": [
+    { "name": "Ashwini", "deity": "Ashwini Kumaras", "meaning": "Associated with healing, speed, and new beginnings." },
+    { "name": "Bharani", "deity": "Yama", "meaning": "Associated with transformation, discipline, and restraint." },
+    { "name": "Krittika", "deity": "Agni", "meaning": "Associated with purification, sharpness, and fire rituals." },
+    { "name": "Rohini", "deity": "Brahma", "meaning": "Most auspicious nakshatra. Associated with growth, beauty, fertility. Lord Krishna was born under Rohini." },
+    { "name": "Mrigashira", "deity": "Soma (Moon)", "meaning": "Associated with searching, curiosity, and gentleness." },
+    { "name": "Ardra", "deity": "Rudra (Shiva)", "meaning": "Associated with storms, destruction, and renewal." },
+    { "name": "Punarvasu", "deity": "Aditi", "meaning": "Associated with return, renewal, and restoration." },
+    { "name": "Pushya", "deity": "Brihaspati", "meaning": "Considered the most auspicious nakshatra for all positive activities. Associated with nourishment." },
+    { "name": "Ashlesha", "deity": "Nagas", "meaning": "Associated with serpent energy, mysticism, and deep wisdom." }
+  ],
+  "vrats": {
+    "Ekadashi": "Observed on the 11th tithi of each paksha (twice a month). Dedicated to Lord Vishnu. Devotees fast from grains and beans. There are 24 Ekadashis in a year, each with a unique name: Nirjala, Mohini, Papankusha, Devshayani, etc. Nirjala Ekadashi (in Jyeshtha month) is the strictest — not even water is consumed.",
+    "Pradosh Vrat": "Observed on the Trayodashi (13th) tithi of each paksha. Dedicated to Lord Shiva. The twilight period (Pradosh Kaal) between sunset and nightfall is considered the most auspicious time for Shiva worship during this fast.",
+    "Satyanarayan Vrat": "Dedicated to Lord Vishnu in his form as Satyanarayan. Typically observed on Purnima. Includes reading the Satyanarayan Katha (story) and distributing Prasad (sacred food offering).",
+    "Sankashti Chaturthi": "Observed on Krishna Chaturthi (4th tithi of the dark fortnight). Dedicated to Lord Ganesha. The fast is broken after sighting the moon. Includes recitation of Ganesha mantras and stories.",
+    "Monday (Somvar) Vrat": "Observed every Monday, especially during Shravana month. Dedicated to Lord Shiva. Devotees consume only one meal, often fruits and milk. Shravan Somvar holds special significance.",
+    "Thursday (Guruvar) Vrat": "Observed on Thursdays. Dedicated to Lord Vishnu and Brihaspati (Jupiter). Devotees wear yellow clothes and consume yellow foods. The Guruvar Vrat Katha is recited.",
+    "Saturday (Shanivar) Vrat": "Observed on Saturdays. Dedicated to Lord Shani (Saturn). Devotees offer black sesame and mustard oil. Helps mitigate the effects of Shani Dasha in one's horoscope."
+  },
+  "concepts": {
+    "Panchang": "The Panchang (पंचांग) literally means 'five limbs' — it is the ancient Hindu lunisolar calendar system. The five elements are: (1) Tithi — lunar day, (2) Vara — weekday, (3) Nakshatra — lunar mansion/star, (4) Yoga — luni-solar combination, and (5) Karana — half of a tithi. A Panchang provides the daily positions of the Sun and Moon, auspicious timings (Muhurtas), and festival/vrat schedules. It is essential for determining the right time for rituals, ceremonies, and daily spiritual practices.",
+    "Muhurta": "A Muhurta is an auspicious time period calculated based on planetary positions. There are 30 Muhurtas in a day (each approximately 48 minutes). Some Muhurtas are universally auspicious (like Abhijit Muhurta around noon), while others are specific to the activity — marriage, Griha Pravesh (house-warming), business launch, etc.",
+    "Samvat": "The Vikram Samvat is the Hindu calendar era started by King Vikramaditya in 57 BCE. It runs about 56-57 years ahead of the Gregorian calendar. The Shaka Samvat, started by the Shalivahana dynasty, is the official national calendar of India and runs about 78 years behind the Gregorian calendar.",
+    "Rahu Kaal": "An inauspicious period of approximately 1.5 hours that occurs every day. It is calculated based on sunrise time and varies by weekday. Important events and new beginnings are avoided during Rahu Kaal."
+  },
+  "faqs": [
+    { "q": "What is the difference between Amavasya and Purnima?", "a": "Amavasya is the new moon day (no visible moon) — the last day of Krishna Paksha. It is associated with ancestral rites (Pitru Tarpan) and considered powerful for Shani and Kali worship. Purnima is the full moon day — the last day of Shukla Paksha. It is considered auspicious for Satyanarayan Puja, charity, and spiritual practices. Many major festivals fall on Purnima: Guru Purnima, Sharad Purnima, Holi Purnima." },
+    { "q": "Why is Ekadashi important?", "a": "Ekadashi (the 11th tithi) is dedicated to Lord Vishnu and is considered the most spiritually powerful day for fasting. The Padma Purana describes that observing Ekadashi Vrat destroys sins accumulated over many lifetimes. There are 24 Ekadashis in a year, each with a unique name, story, and spiritual benefit. The most important Ekadashis include Nirjala (strictest fast), Devshayani (Vishnu sleeps), Devuthani (Vishnu awakens), and Mohini Ekadashi." },
+    { "q": "How are Hindu months determined?", "a": "Hindu months follow the lunisolar calendar. Each month begins on the day after Purnima (Purnimant system, followed in North India) or after Amavasya (Amant system, followed in South India). The month names are derived from the Nakshatra in which the full moon falls: for example, Chaitra's Purnima falls near Chitra Nakshatra. There are 12 months in a regular year, with an additional intercalary month (Adhik Maas or Purushottam Maas) added approximately every 32.5 months to synchronize with the solar year." },
+    { "q": "What is the significance of Shravana month?", "a": "Shravana (July–August) is considered the holiest month for Lord Shiva worship. Every Monday (Shravan Somvar) during this month holds special spiritual significance. Devotees perform Rudrabhishek, visit Shiva temples, and observe fasts. Major festivals in Shravana include Nag Panchami (serpent worship), Haryali Teej, and Raksha Bandhan. The Kanwar Yatra pilgrimage also takes place during Shravana." }
+  ]
+}
