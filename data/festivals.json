@@ -1,0 +1,313 @@
+[
+  {
+    "id": "makar-sankranti",
+    "name": { "en": "Makar Sankranti", "hi": "मकर संक्रांति" },
+    "type": "festival",
+    "date": "2026-01-14",
+    "description": {
+      "en": "Makar Sankranti marks the transition of the Sun into the zodiac sign of Capricorn (Makara) and the beginning of the sun's northward journey (Uttarayan).",
+      "hi": "मकर संक्रांति सूर्य के मकर राशि में प्रवेश करने और सूर्य की उत्तरायण यात्रा की शुरुआत का प्रतीक है।"
+    },
+    "significance": {
+      "en": "It is a harvest festival celebrated with gratitude to the Sun God for life, warmth, and agricultural abundance. It marks the end of winter solstice and start of longer, warmer days.",
+      "hi": "यह सूर्य देव के प्रति कृतज्ञता व्यक्त करने का फसल उत्सव है। यह शीतकालीन संक्रांति के अंत और लंबे, गर्म दिनों की शुरुआत का प्रतीक है।"
+    },
+    "story": {
+      "en": "According to Puranas, on this day Surya Dev (Sun God) visits his son Shani (Saturn), the lord of Capricorn. Despite their differences, this day marks a sweet union. It is also believed that Bhishma Pitamah waited for Uttarayan to leave his mortal body.",
+      "hi": "पौराणिक कथाओं के अनुसार, इस दिन सूर्य देव अपने पुत्र शनि (मकर राशि के स्वामी) से मिलने जाते हैं। यह दिन पारिवारिक संबंधों में मधुरता लाने का प्रतीक है। भीष्म पितामह ने भी अपने प्राण त्यागने के लिए उत्तरायण का इंतजार किया था।"
+    },
+    "rituals": [
+      { "en": "Taking a holy bath in sacred rivers like Ganges", "hi": "गंगा जैसी पवित्र नदियों में स्नान करना" },
+      { "en": "Flying colorful kites", "hi": "रंग-बिरंगी पतंगें उड़ाना" },
+      { "en": "Making and sharing sweets made of sesame and jaggery (Til-Gul)", "hi": "तिल और गुड़ के लड्डू बनाना और बांटना" }
+    ],
+    "muhurta": "08:15 AM to 05:45 PM"
+  },
+  {
+    "id": "vasant-panchami",
+    "name": { "en": "Vasant Panchami", "hi": "बसंत पंचमी" },
+    "type": "festival",
+    "date": "2026-01-22",
+    "description": {
+      "en": "Vasant Panchami is dedicated to Goddess Saraswati, the deity of knowledge, music, art, wisdom, and learning.",
+      "hi": "बसंत पंचमी ज्ञान, संगीत, कला और बुद्धि की देवी मां सरस्वती को समर्पित त्योहार है।"
+    },
+    "significance": {
+      "en": "Marks the preparation for the arrival of spring (Vasant). It is considered highly auspicious for children to start their education (Akshar Abhyasam).",
+      "hi": "यह वसंत ऋतु के आगमन का स्वागत करता है। इस दिन बच्चों की शिक्षा का शुभारंभ (अक्षर अभ्यास / विद्यारंभ) करना अत्यंत शुभ माना जाता है।"
+    },
+    "story": {
+      "en": "It is believed that on this day, Goddess Saraswati was created by Lord Brahma to bring voice, wisdom, and creativity to the silent universe. Everything came to life with melody and speech.",
+      "hi": "माना जाता है कि इस दिन ब्रह्मांड को वाणी और बुद्धि प्रदान करने के लिए ब्रह्मा जी ने देवी सरस्वती की रचना की थी। उनके अवतरण से सृष्टि में स्वर गूंज उठे थे।"
+    },
+    "rituals": [
+      { "en": "Saraswati Puja wearing yellow clothes", "hi": "पीले वस्त्र पहनकर सरस्वती पूजा करना" },
+      { "en": "Offering yellow flowers and sweet saffron rice", "hi": "पीले फूल और मीठे पीले चावल का भोग लगाना" },
+      { "en": "Initiating children into learning (Vidyarambh)", "hi": "बच्चों का विद्यारंभ संस्कार करना" }
+    ],
+    "muhurta": "07:12 AM to 12:35 PM"
+  },
+  {
+    "id": "maha-shivratri",
+    "name": { "en": "Maha Shivratri", "hi": "महाशिवरात्रि" },
+    "type": "festival",
+    "date": "2026-02-15",
+    "description": {
+      "en": "Maha Shivratri is a solemn festival in honor of Lord Shiva, celebrating the union of Shiva and Shakti (Goddess Parvati).",
+      "hi": "महाशिवरात्रि भगवान शिव के सम्मान में मनाया जाने वाला महापर्व है, जो शिव और शक्ति (पार्वती) के विवाह का प्रतीक है।"
+    },
+    "significance": {
+      "en": "Unlike most Hindu festivals which are celebrated during the day, Shivratri is observed during the night. It symbolizes overcoming darkness, ignorance, and spiritual laziness.",
+      "hi": "अन्य त्योहारों के विपरीत, शिवरात्रि रात में मनाई जाती है। यह जीवन और जगत में अज्ञान और अंधकार पर विजय पाने का प्रतीक है।"
+    },
+    "story": {
+      "en": "According to legend, on this night Shiva performed the Tandava, the cosmic dance of creation, preservation, and destruction. Another legend states Shiva drank the ocean poison (Halahal) on this night to save the universe.",
+      "hi": "पौराणिक कथाओं के अनुसार, इसी रात भगवान शिव ने तांडव नृत्य किया था। एक अन्य कथा के अनुसार, सृष्टि की रक्षा के लिए शिव जी ने हलाहल विष पीकर नीलकंठ नाम पाया था।"
+    },
+    "rituals": [
+      { "en": "Observing an all-night fast and vigil (Jagaran)", "hi": "रात भर उपवास रखना और जागरण करना" },
+      { "en": "Performing Shiva Linga Abhishekam with milk, honey, and water", "hi": "शिवलिंग का दूध, शहद और जल से अभिषेक करना" },
+      { "en": "Chanting the Panchakshari Mantra 'Om Namah Shivaya'", "hi": "'ॐ नमः शिवाय' मंत्र का जाप करना" }
+    ],
+    "muhurta": "12:09 AM to 01:01 AM (Nishita Kaal Puja)"
+  },
+  {
+    "id": "holi",
+    "name": { "en": "Holi", "hi": "होली" },
+    "type": "festival",
+    "date": "2026-03-03",
+    "description": {
+      "en": "Holi is the popular spring festival of colors, representing love, joy, and the victory of good over evil.",
+      "hi": "होली रंगों का प्रसिद्ध वसंत उत्सव है, जो प्रेम, खुशी और बुराई पर अच्छाई की विजय का प्रतीक है।"
+    },
+    "significance": {
+      "en": "Welcomes the arrival of spring and marks a time for forgiving grievances, repairing relationships, and playing with colors.",
+      "hi": "यह वसंत ऋतु का स्वागत करता है और आपसी गिले-शिकवे मिटाकर रिश्तों में मिठास घोलने का अवसर प्रदान करता है।"
+    },
+    "story": {
+      "en": "Commemorates the escape of young Prahlad from the fire when demonic Holika, sister of Hiranyakashipu, tried to burn him. Holika was reduced to ashes while devotee Prahlad survived due to his devotion to Lord Vishnu.",
+      "hi": "हिरण्यकशिपु की बहन होलिका भक्त प्रहलाद को जलाने के लिए अग्नि में बैठी थी। विष्णु कृपा से प्रहलाद बच गए और होलिका जलकर भस्म हो गई। इसी खुशी में होली मनाई जाती है।"
+    },
+    "rituals": [
+      { "en": "Lighting the Holika Dahan bonfire on the eve", "hi": "होली की पूर्व संध्या पर होलिका दहन करना" },
+      { "en": "Playing with dry gulal and colored water", "hi": "सूखे गुलाल और रंगों के साथ खेलना" },
+      { "en": "Preparing and sharing sweets like Gujiya", "hi": "गुझिया जैसी पारंपरिक मिठाइयां बनाना और बांटना" }
+    ],
+    "muhurta": "06:22 PM to 08:48 PM (Holika Dahan)"
+  },
+  {
+    "id": "rama-navami",
+    "name": { "en": "Rama Navami", "hi": "राम नवमी" },
+    "type": "festival",
+    "date": "2026-03-27",
+    "description": {
+      "en": "Rama Navami celebrates the birth anniversary of Lord Rama, the seventh avatar of Lord Vishnu, born in Ayodhya.",
+      "hi": "राम नवमी भगवान विष्णु के सातवें अवतार मर्यादा पुरुषोत्तम भगवान राम के जन्मोत्सव का पावन पर्व है।"
+    },
+    "significance": {
+      "en": "Symbolizes the descent of divine righteousness (Dharma) on Earth to vanquish evil forces and establish moral codes.",
+      "hi": "यह आसुरी शक्तियों के विनाश और धरती पर धर्म की स्थापना के लिए दिव्य चेतना के अवतरण का प्रतीक है।"
+    },
+    "story": {
+      "en": "Born to King Dasharatha and Queen Kausalya in Ayodhya, Lord Rama led a life of perfect adherence to duty (Dharma), earning him the title Maryada Purushottama.",
+      "hi": "अयोध्या के राजा दशरथ और माता कौशल्या के पुत्र के रूप में जन्मे भगवान राम ने कर्तव्यपरायणता और आदर्श चरित्र का प्रदर्शन कर 'मर्यादा पुरुषोत्तम' का नाम पाया।"
+    },
+    "rituals": [
+      { "en": "Fasting and reading the Ramayana", "hi": "व्रत रखना और रामायण का पाठ करना" },
+      { "en": "Performing Ram Puja and Aarti at noon (birth hour)", "hi": "दोपहर में भगवान राम की विशेष पूजा और आरती करना" },
+      { "en": "Distributing sweet panakam and prasad", "hi": "पनाकम और चरणामृत का वितरण करना" }
+    ],
+    "muhurta": "11:13 AM to 01:42 PM"
+  },
+  {
+    "id": "hanuman-jayanti",
+    "name": { "en": "Hanuman Jayanti", "hi": "हनुमान जयंती" },
+    "type": "festival",
+    "date": "2026-04-02",
+    "description": {
+      "en": "Hanuman Jayanti marks the birth anniversary of Lord Hanuman, the supreme devotee of Lord Rama.",
+      "hi": "हनुमान जयंती भगवान राम के परम भक्त पवनपुत्र हनुमान जी के जन्मोत्सव का पावन दिन है।"
+    },
+    "significance": {
+      "en": "Celebrates strength, absolute loyalty, selfless service, and protection from negative energies.",
+      "hi": "यह शक्ति, अटूट भक्ति, निस्वार्थ सेवा और नकारात्मक शक्तियों से सुरक्षा का प्रतीक है।"
+    },
+    "story": {
+      "en": "Born to Anjana and Kesari with the blessings of Vayu Dev (Wind God), Hanuman is an incarnation of Lord Shiva, endowed with immense strength and spiritual energy.",
+      "hi": "वायु देव के आशीर्वाद से माता अंजना और राजा केसरी के घर जन्मे हनुमान जी भगवान शिव के रुद्रावतार हैं, जिन्हें अपार बल और बुद्धि का वरदान प्राप्त था।"
+    },
+    "rituals": [
+      { "en": "Chanting the Hanuman Chalisa and Sundarkand", "hi": "हनुमान चालीसा और सुंदरकांड का पाठ करना" },
+      { "en": "Offering vermilion (Sindoor) to Hanuman's idol", "hi": "हनुमान जी की मूर्ति पर सिन्दूर का चोला चढ़ाना" },
+      { "en": "Offering Boondi laddu and bananas as prasad", "hi": "बूंदी के लड्डू और केले का भोग लगाना" }
+    ],
+    "muhurta": "05:48 AM to 08:30 AM"
+  },
+  {
+    "id": "haryali-teej",
+    "name": { "en": "Haryali Teej", "hi": "हरियाली तीज" },
+    "type": "vrat",
+    "date": "2026-07-21",
+    "description": {
+      "en": "Haryali Teej is a vibrant monsoon festival celebrated primarily by women, seeking blessings for a happy married life.",
+      "hi": "हरियाली तीज मुख्य रूप से महिलाओं द्वारा मनाया जाने वाला सावन का त्योहार है, जिसमें सुखी वैवाहिक जीवन का आशीर्वाद मांगा जाता है।"
+    },
+    "significance": {
+      "en": "Observed on the third lunar day of Shravana month, celebrating nature's greenery, swings, and marital devotion.",
+      "hi": "सावन महीने की तृतीया तिथि को मनाया जाने वाला यह पर्व प्रकृति की हरियाली, झूलों और वैवाहिक निष्ठा का उत्सव है।"
+    },
+    "story": {
+      "en": "Goddess Parvati performed intense penance for 108 births to win Lord Shiva as her husband. On this day, Shiva accepted her as his consort.",
+      "hi": "माता पार्वती ने भगवान शिव को पति रूप में पाने के लिए 108 जन्मों तक कठिन तपस्या की थी। आज के दिन ही शिव जी ने उन्हें अपनी अर्धांगिनी के रूप में स्वीकार किया था।"
+    },
+    "rituals": [
+      { "en": "Dressing in green sarees, applying henna (Mehendi)", "hi": "हरे रंग की साड़ी पहनना और हाथों में मेहंदी लगाना" },
+      { "en": "Setting up swings on trees and singing folk songs", "hi": "पेड़ों पर झूले डालना और सावन के लोकगीत गाना" },
+      { "en": "Observing Nirjala fast and worshipping Shiva-Parvati", "hi": "निर्जला व्रत रखकर शिव-पार्वती की पूजा करना" }
+    ],
+    "muhurta": "06:15 AM to 08:45 AM"
+  },
+  {
+    "id": "nag-panchami",
+    "name": { "en": "Nag Panchami", "hi": "नाग पंचमी" },
+    "type": "festival",
+    "date": "2026-07-24",
+    "description": {
+      "en": "Nag Panchami is a day dedicated to worshipping snakes (Nagas) to seek protection and prosperity.",
+      "hi": "नाग पंचमी नाग देवताओं की पूजा करने और सर्प भय से मुक्ति पाने का विशेष दिन है।"
+    },
+    "significance": {
+      "en": "Snakes hold a highly sacred place in Hinduism (associated with Shiva and Vishnu). Worshipping them on this day removes planetary defects (Kaal Sarp Dosh).",
+      "hi": "हिंदू धर्म में नागों का स्थान बहुत पवित्र है (शिव के गले के हार और विष्णु के शेषनाग)। इस दिन पूजा करने से कालसर्प दोष से मुक्ति मिलती है।"
+    },
+    "story": {
+      "en": "It is believed that on this day, Lord Krishna defeated the giant serpent Kaliya in Yamuna river, protecting the people of Vrindavan.",
+      "hi": "मान्यता है कि इसी दिन भगवान कृष्ण ने यमुना नदी में कालिया नाग का मर्दन कर वृंदावन वासियों की रक्षा की थी।"
+    },
+    "rituals": [
+      { "en": "Offering milk to snake idols or pictures", "hi": "नाग देवता की मूर्ति या चित्र पर दूध अर्पित करना" },
+      { "en": "Drawing snake figures with charcoal or paste outside homes for protection", "hi": "सुरक्षा के लिए घर के मुख्य द्वार पर नाग की आकृति बनाना" },
+      { "en": "Chanting Nag Gayatri Mantra", "hi": "नाग गायत्री मंत्र का जाप करना" }
+    ],
+    "muhurta": "05:42 AM to 08:24 AM"
+  },
+  {
+    "id": "guru-purnima",
+    "name": { "en": "Guru Purnima", "hi": "गुरु पूर्णिमा" },
+    "type": "festival",
+    "date": "2026-07-29",
+    "description": {
+      "en": "Guru Purnima is a spiritual festival dedicated to expressing gratitude to Gurus, teachers, and guides.",
+      "hi": "गुरु पूर्णिमा अपने गुरुओं, शिक्षकों और आध्यात्मिक मार्गदर्शकों के प्रति आभार व्यक्त करने का पर्व है।"
+    },
+    "significance": {
+      "en": "Marks the birth anniversary of Sage Ved Vyasa, who classified the Vedas and wrote the Mahabharata.",
+      "hi": "यह वेदों के संकलनकर्ता और महाभारत के रचयिता महर्षि वेदव्यास जी की जयंती का दिन है।"
+    },
+    "story": {
+      "en": "Lord Shiva, on this Full Moon day, became the Adi Guru (First Teacher) by transmission of yogic science to the Saptarishis (seven sages).",
+      "hi": "भगवान शिव ने इसी पूर्णिमा के दिन सप्तर्षियों को योग विज्ञान का ज्ञान देकर आदिगुरु के रूप में अवतरण लिया था।"
+    },
+    "rituals": [
+      { "en": "Performing Guru Puja and seeking their blessings", "hi": "गुरु पूजा करना और उनके पैर छूकर आशीर्वाद लेना" },
+      { "en": "Reading Vyasa's writings and scriptures", "hi": "वेदव्यास जी के ग्रंथों और धार्मिक पुस्तकों का अध्ययन करना" },
+      { "en": "Offering charity (Daan) to scholars and students", "hi": "विद्वानों और विद्यार्थियों को दान-दक्षिणा देना" }
+    ],
+    "muhurta": "06:00 AM to 01:15 PM"
+  },
+  {
+    "id": "raksha-bandhan",
+    "name": { "en": "Raksha Bandhan", "hi": "रक्षा बंधन" },
+    "type": "festival",
+    "date": "2026-08-28",
+    "description": {
+      "en": "Raksha Bandhan is a celebration of the sacred thread (Rakhi) tied by sisters on their brothers' wrists.",
+      "hi": "रक्षा बंधन भाई और बहन के अटूट प्रेम और रक्षा सूत्र (राखी) बांधने का उत्सव है।"
+    },
+    "significance": {
+      "en": "Expresses mutual love, support, and the brother's commitment to protect his sister throughout life.",
+      "hi": "यह भाई-बहन के बीच स्नेह, सहयोग और बहन की रक्षा करने के भाई के संकल्प को दर्शाता है।"
+    },
+    "story": {
+      "en": "According to legend, when Lord Krishna's finger was bleeding from a cut, Draupadi tore a piece of her saree and tied it around his finger. Krishna promised to protect her in times of distress.",
+      "hi": "पौराणिक कथा के अनुसार, जब शिशुपाल वध के समय भगवान कृष्ण की उंगली कट गई थी, तब द्रौपदी ने अपनी साड़ी का पल्लू फाड़कर उनकी उंगली पर बांध दिया था। कृष्ण जी ने उन्हें चिरकाल तक रक्षा का वचन दिया था।"
+    },
+    "rituals": [
+      { "en": "Tying Rakhi thread and performing Aarti for the brother", "hi": "भाई की कलाई पर राखी बांधना और उनकी आरती उतारना" },
+      { "en": "Exchanging gifts and sharing traditional sweets", "hi": "उपहारों का आदान-प्रदान और मिठाई खिलाना" }
+    ],
+    "muhurta": "05:50 AM to 06:40 PM"
+  },
+  {
+    "id": "janmashtami",
+    "name": { "en": "Krishna Janmashtami", "hi": "कृष्णा जन्माष्टमी" },
+    "type": "festival",
+    "date": "2026-09-03",
+    "description": {
+      "en": "Krishna Janmashtami celebrates the birth of Lord Krishna, the eighth avatar of Lord Vishnu, born in Mathura.",
+      "hi": "कृष्णा जन्माष्टमी भगवान विष्णु के आठवें अवतार भगवान श्री कृष्ण के जन्मोत्सव का महापर्व है।"
+    },
+    "significance": {
+      "en": "Marks the end of chaos and tyranny of Kamsa, representing the triumph of truth, joy, and playfulness.",
+      "hi": "यह कंस के अत्याचारों के अंत और धरती पर सत्य, प्रेम और आनंद के प्रसार का प्रतीक है।"
+    },
+    "story": {
+      "en": "Born at midnight in the dungeon of Mathura to Devaki and Vasudeva, Baby Krishna was miraculously transported across the Yamuna river to Gokul to escape King Kamsa's wrath.",
+      "hi": "मथुरा के कारागार में वासुदेव और देवकी के घर आधी रात को जन्मे श्री कृष्ण को कंस के प्रकोप से बचाने के लिए चमत्कारी रूप से यमुना पार गोकुल ले जाया गया था।"
+    },
+    "rituals": [
+      { "en": "Fasting until midnight (the hour of birth)", "hi": "आधी रात (जन्मोत्सव) तक व्रत रखना" },
+      { "en": "Decorating swings (Jhulas) for Baby Krishna (Ladoo Gopal)", "hi": "बाल गोपाल (लड्डू गोपाल) के लिए सुंदर झूले सजाना" },
+      { "en": "Dahi Handi human pyramid events on the next day", "hi": "अगले दिन दही-हांडी प्रतियोगिता का आयोजन करना" }
+    ],
+    "muhurta": "11:58 PM to 12:44 AM (Midnight Puja)"
+  },
+  {
+    "id": "ganesh-chaturthi",
+    "name": { "en": "Ganesh Chaturthi", "hi": "गणेश चतुर्थी" },
+    "type": "festival",
+    "date": "2026-09-15",
+    "description": {
+      "en": "Ganesh Chaturthi celebrates the arrival of Lord Ganesha to Earth from Kailash Parvat with his mother Goddess Parvati.",
+      "hi": "गणेश चतुर्थी भगवान गणेश के कैलाश पर्वत से पृथ्वी पर आगमन का उत्सव है।"
+    },
+    "significance": {
+      "en": "Dedicated to the Lord of wisdom, prosperity, and the remover of obstacles (Vighnaharta). Highly celebrated with community pandals.",
+      "hi": "यह विघ्नहर्ता, बुद्धि और समृद्धि के देवता श्री गणेश को समर्पित है, जिसे बड़े हर्षोल्लास के साथ मनाया जाता है।"
+    },
+    "story": {
+      "en": "Goddess Parvati created Ganesha from clay to guard her door. When Lord Shiva was blocked, a duel ensued resulting in Shiva severing Ganesha's head. Shiva later revived him with an elephant's head, blessing him as first-worshipped.",
+      "hi": "पार्वती जी ने पहरेदारी के लिए मिट्टी से गणेश जी की रचना की थी। अनजान वश शिव जी से युद्ध हुआ जिसमें उनका मस्तक कट गया। बाद में शिव जी ने गजमुख लगाकर उन्हें जीवित किया और प्रथम पूज्य होने का वरदान दिया।"
+    },
+    "rituals": [
+      { "en": "Installing clay idols of Ganesha at homes and Pandals", "hi": "घरों और पंडालों में मिट्टी की गणेश प्रतिमा स्थापित करना" },
+      { "en": "Offering Modaks (Ganesha's favorite sweet dumplings)", "hi": "गणेश जी को मोदक और दूर्वा का भोग लगाना" },
+      { "en": "Performing Visarjan (immersion) on Anant Chaturdashi", "hi": "अनंत चतुर्दशी के दिन प्रतिमा का विसर्जन करना" }
+    ],
+    "muhurta": "11:02 AM to 01:31 PM"
+  },
+  {
+    "id": "diwali",
+    "name": { "en": "Diwali / Deepavali", "hi": "दिवाली / दीपावली" },
+    "type": "festival",
+    "date": "2026-11-08",
+    "description": {
+      "en": "Diwali is the festival of lights, symbolizing the spiritual victory of light over darkness and knowledge over ignorance.",
+      "hi": "दिवाली रोशनी का त्योहार है, जो अंधकार पर प्रकाश और अज्ञान पर ज्ञान की विजय का आध्यात्मिक प्रतीक है।"
+    },
+    "significance": {
+      "en": "A multi-day festival marked by cleaning and decorating homes to welcome Goddess Lakshmi (Goddess of wealth) and celebrate new financial beginnings.",
+      "hi": "यह देवी लक्ष्मी के स्वागत और नई शुरुआत के लिए घरों को साफ-सुथरा और दीपों से सजाने का महापर्व है।"
+    },
+    "story": {
+      "en": "Commemorates the return of Lord Rama, Sita, and Lakshmana to Ayodhya after 14 years of exile and defeating the demon king Ravana. The citizens illuminated Ayodhya with rows of clay lamps (diyas).",
+      "hi": "भगवान राम, माता सीता और लक्ष्मण जी के १४ वर्ष के वनवास और रावण पर विजय पाकर अयोध्या लौटने की खुशी में वहां के निवासियों ने दीप जलाकर उनका स्वागत किया था।"
+    },
+    "rituals": [
+      { "en": "Lighting clay oil lamps (diyas) and candles around homes", "hi": "घरों के चारों ओर मिट्टी के दीये और मोमबत्तियां जलाना" },
+      { "en": "Performing Lakshmi Puja in the evening with family", "hi": "परिवार के साथ शाम को लक्ष्मी-गणेश पूजन करना" },
+      { "en": "Sharing sweets and dry fruits with friends and relatives", "hi": "मित्रों और रिश्तेदारों को मिठाइयां और उपहार भेंट करना" }
+    ],
+    "muhurta": "05:57 PM to 07:53 PM (Lakshmi Puja)"
+  }
+]

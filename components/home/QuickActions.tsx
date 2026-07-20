@@ -1,0 +1,67 @@
+"use client";
+
+import React from "react";
+import Link from "next/link";
+import { Card, CardContent } from "@/components/ui/card";
+import { Calendar, Sparkles, ArrowUpRight } from "lucide-react";
+import { cn } from "@/lib/utils";
+
+const ACTIONS = [
+  {
+    href: "/calendar",
+    title: "Calendar",
+    titleHindi: "कैलेंडर",
+    description: "Explore daily Tithis, Nakshatras, and solar signs.",
+    icon: Calendar,
+    iconColor: "text-primary bg-primary/8",
+  },
+  {
+    href: "/festivals",
+    title: "Festivals",
+    titleHindi: "त्योहार",
+    description: "Browse festivals, monthly Vrats, and holidays.",
+    icon: Sparkles,
+    iconColor: "text-amber-600 dark:text-amber-400 bg-amber-500/8",
+  },
+] as const;
+
+export default function QuickActions() {
+  return (
+    <div className="space-y-3 animate-slide-up stagger-3">
+      <h2 className="text-[11px] font-bold text-primary uppercase tracking-[0.14em] px-1">
+        Quick Access · त्वरित पहुंच
+      </h2>
+
+      <div className="grid grid-cols-2 gap-3">
+        {ACTIONS.map((act) => {
+          const Icon = act.icon;
+          return (
+            <Link key={act.href} href={act.href} className="group block">
+              <Card className="rounded-2xl border-border bg-white dark:bg-card/50 shadow-subtle hover:shadow-card hover:border-border transition-all duration-300 h-full">
+                <CardContent className="p-4 flex flex-col gap-3">
+                  <div className="flex items-center justify-between">
+                    <div className={cn("p-2 rounded-xl", act.iconColor)}>
+                      <Icon size={18} strokeWidth={2} />
+                    </div>
+                    <ArrowUpRight
+                      size={14}
+                      className="text-muted-foreground/50 group-hover:text-primary transition-colors duration-200"
+                    />
+                  </div>
+                  <div>
+                    <h4 className="text-[13px] font-bold text-foreground group-hover:text-primary transition-colors leading-none">
+                      {act.title}
+                    </h4>
+                    <p className="text-[10px] text-muted-foreground font-medium mt-1 leading-snug line-clamp-2">
+                      {act.description}
+                    </p>
+                  </div>
+                </CardContent>
+              </Card>
+            </Link>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
