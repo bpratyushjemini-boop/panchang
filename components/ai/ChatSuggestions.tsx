@@ -5,7 +5,7 @@ import { SUGGESTED_PROMPTS } from "@/lib/ai/prompts";
 import { useLanguage } from "@/hooks/useLanguage";
 import { useApp } from "@/context/AppContext";
 import { calculatePanchang } from "@/utils/panchang";
-import { getFestivalsForDate } from "@/utils/festivals";
+import { getFestivalsForDate, getAllFestivalsForYear } from "@/utils/festivals";
 import * as Icons from "lucide-react";
 import { cn } from "@/lib/utils";
 
@@ -14,11 +14,11 @@ interface ChatSuggestionsProps {
 }
 
 export default function ChatSuggestions({ onSelectPrompt }: ChatSuggestionsProps) {
-  const { language, t } = useLanguage();
-  const { selectedDate, selectedLocation, recentlyAskedAI, clearAIQuestions } = useApp();
+  const { language } = useLanguage();
+  const { selectedDate, selectedLocation, favorites, recentlyAskedAI, clearAIQuestions } = useApp();
   const isHindi = language === "hi";
 
-  // Generate dynamic, context-aware suggestions based on active Vedic calendar math
+  // Generate dynamic, context-aware suggestions based on active Vedic calendar math and user favorites
   const smartSuggestions = useMemo(() => {
     const list = [...SUGGESTED_PROMPTS];
     
@@ -30,7 +30,7 @@ export default function ChatSuggestions({ onSelectPrompt }: ChatSuggestionsProps
       if (festivals.length > 0) {
         const primaryFest = festivals[0];
         const nameEn = primaryFest.name.en;
-        const nameHi = primaryFest.name.hi;
+        const nameHi = primaryFest.name.hi || nameEn;
         list.unshift({
           id: "dynamic-festival",
           label: { 
@@ -46,7 +46,30 @@ export default function ChatSuggestions({ onSelectPrompt }: ChatSuggestionsProps
         });
       }
 
-      // 2. Add tithi-specific questions
+      // 2. Add favorited festival query if favorites exist
+      if (favorites && favorites.length > 0) {
+        const yearlyMap = getAllFestivalsForYear(selectedDate.getFullYear(), selectedLocation);
+        const flattened = Object.values(yearlyMap).flat();
+        const favObj = flattened.find((f) => favorites.includes(f.id));
+
+        if (favObj) {
+          list.unshift({
+            id: "dynamic-fav",
+            label: {
+              en: `Fav: ${favObj.name.en}`,
+              hi: `पसंदीदा: ${favObj.name.hi || favObj.name.en}`
+            },
+            prompt: {
+              en: `When does my favorite festival ${favObj.name.en} occur next, and what are its main rituals?`,
+              hi: `मेरा पसंदीदा त्योहार ${favObj.name.hi || favObj.name.en} कब आएगा और इसकी मुख्य पूजा विधि क्या है?`
+            },
+            icon: "Star",
+            category: "festival"
+          });
+        }
+      }
+
+      // 3. Add tithi-specific questions
       const tithiVal = panchang.tithi.value;
       if (tithiVal === 11 || tithiVal === 26) {
         list.unshift({
@@ -65,7 +88,7 @@ export default function ChatSuggestions({ onSelectPrompt }: ChatSuggestionsProps
     }
 
     return list.slice(0, 6); // Keep top 6 items
-  }, [selectedDate, selectedLocation]);
+  }, [selectedDate, selectedLocation, favorites]);
 
   return (
     <div className="px-4 py-3 space-y-4 animate-fade-in stagger-2 select-none shrink-0 border-t border-border bg-slate-50/50 dark:bg-slate-900/10">
@@ -101,7 +124,7 @@ export default function ChatSuggestions({ onSelectPrompt }: ChatSuggestionsProps
         <div className="space-y-2 pt-2 border-t border-border/40">
           <div className="flex items-center justify-between px-1">
             <h5 className="text-[9px] font-bold text-muted-foreground uppercase tracking-wider">
-              {isHindi ? "हाल के प्रश्न" : "Recently Asked Questions"}
+              {isHindi ? "हाल ही में पूछे गए प्रश्न" : "Recently Asked Questions"}
             </h5>
             <button
               onClick={clearAIQuestions}

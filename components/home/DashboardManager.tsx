@@ -27,6 +27,7 @@ export default function DashboardManager() {
   const WIDGETS = [
     { id: "quote", label: { en: "Daily Quote", hi: "दैनिक स्वाध्याय" } },
     { id: "panchang", label: { en: "Panchang Hero Card", hi: "मुख्य पंचांग कार्ड" } },
+    { id: "favorites", label: { en: "Favorite Festivals & Vrats", hi: "पसंदीदा त्योहार और व्रत" } },
     { id: "festivals", label: { en: "Today's Festival", hi: "आज का त्योहार" } },
     { id: "upcoming", label: { en: "Upcoming Festivals", hi: "आगामी त्योहार" } },
     { id: "quickActions", label: { en: "Quick Access Actions", hi: "त्वरित उपयोग विकल्प" } },

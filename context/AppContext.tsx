@@ -31,6 +31,7 @@ interface NotificationPreferences {
   ekadashiAlert: boolean;
   festivalAlert: boolean;
   dailyReminder: boolean;
+  dailyReminderTime: string;
 }
 
 interface AppContextProps {
@@ -95,7 +96,8 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     enablePush: false,
     ekadashiAlert: true,
     festivalAlert: true,
-    dailyReminder: false
+    dailyReminder: false,
+    dailyReminderTime: "07:00"
   });
 
   const [dashboardWidgets, setDashboardWidgets] = useState<Record<string, boolean>>({

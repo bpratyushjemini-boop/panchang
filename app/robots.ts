@@ -7,6 +7,6 @@ export default function robots(): MetadataRoute.Robots {
       allow: "/",
       disallow: ["/api/"],
     },
-    sitemap: "http://localhost:3000/sitemap.xml", // fallback default domain mapping
+    sitemap: "https://panchang-amber.vercel.app/sitemap.xml",
   };
 }

@@ -2,9 +2,19 @@ import { MetadataRoute } from "next";
 import festivalsData from "@/data/festivals.json";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = "http://localhost:3000";
+  const baseUrl = "https://panchang-amber.vercel.app";
 
-  const coreRoutes = ["", "/calendar", "/festivals", "/ai", "/settings"].map((route) => ({
+  const coreRoutes = [
+    "",
+    "/calendar",
+    "/festivals",
+    "/ai",
+    "/knowledge",
+    "/about",
+    "/privacy",
+    "/terms",
+    "/settings"
+  ].map((route) => ({
     url: `${baseUrl}${route}`,
     lastModified: new Date(),
     changeFrequency: "daily" as const,

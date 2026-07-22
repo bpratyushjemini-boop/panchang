@@ -23,14 +23,14 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: "Panchang - Modern Hindu & International Calendar",
-  description: "A bilingual Hindu Panchang and Gregorian calendar application.",
-  metadataBase: new URL("http://localhost:3000"),
+  description: "A bilingual Hindu Panchang and Gregorian calendar application calculating Tithis, Nakshatras, Muhurtas, Rahu Kaal, and festivals.",
+  metadataBase: new URL("https://panchang-amber.vercel.app"),
   openGraph: {
     title: "Panchang - Modern Hindu & International Calendar",
-    description: "A bilingual Hindu Panchang and Gregorian calendar application.",
+    description: "A bilingual Hindu Panchang and Gregorian calendar application calculating Tithis, Nakshatras, Muhurtas, Rahu Kaal, and festivals.",
     images: [
       {
-        url: "/logo.png",
+        url: "/icon.png",
         width: 512,
         height: 512,
         alt: "Panchang Logo",
@@ -41,8 +41,8 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary",
     title: "Panchang - Modern Hindu & International Calendar",
-    description: "A bilingual Hindu Panchang and Gregorian calendar application.",
-    images: ["/logo.png"],
+    description: "A bilingual Hindu Panchang and Gregorian calendar application calculating Tithis, Nakshatras, Muhurtas, Rahu Kaal, and festivals.",
+    images: ["/icon.png"],
   },
 };
 
@@ -51,6 +51,20 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Panchang",
+    "operatingSystem": "All",
+    "applicationCategory": "LifestyleApplication",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "description": "A bilingual Hindu Panchang and Gregorian calendar application calculating Tithis, Nakshatras, Muhurtas, Rahu Kaal, and festivals."
+  };
+
   return (
     <html
       lang="en"
@@ -64,6 +78,12 @@ export default function RootLayout({
       )}
       suppressHydrationWarning
     >
+      <head>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        />
+      </head>
       <body className="min-h-full bg-background text-foreground flex flex-col md:flex-row transition-colors duration-300">
         <ThemeProvider
           attribute="class"

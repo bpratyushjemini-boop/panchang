@@ -1,26 +1,22 @@
 "use client";
 
 import React from "react";
+import Link from "next/link";
 import { useApp, CITIES } from "@/context/AppContext";
-import { useTheme } from "next-themes";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
-import { Globe, MapPin, Monitor, Sun, Moon, Info, ChevronDown, MessageSquare, ShieldCheck, FileText, Code } from "lucide-react";
+import { Globe, MapPin, Info, ChevronDown, MessageSquare, ShieldCheck, FileText, Code } from "lucide-react";
 import { cn } from "@/lib/utils";
 import SectionHeader from "@/components/shared/SectionHeader";
 import { useLanguage } from "@/hooks/useLanguage";
+import UserPreferencesCard from "@/components/settings/UserPreferencesCard";
+import CalendarPreferencesCard from "@/components/settings/CalendarPreferencesCard";
+import NotificationPreferencesCard from "@/components/settings/NotificationPreferencesCard";
+import DataManagementCard from "@/components/settings/DataManagementCard";
 
 export default function SettingsPage() {
   const { language, setLanguage, selectedLocation, setSelectedLocation } = useApp();
-  const { theme, setTheme } = useTheme();
   const { t } = useLanguage();
-
   const isHindi = language === "hi";
-
-  const themeOptions = [
-    { id: "light", icon: Sun, label: { en: "Light", hi: "लाइट" } },
-    { id: "dark", icon: Moon, label: { en: "Dark", hi: "डार्क" } },
-    { id: "system", icon: Monitor, label: { en: "System", hi: "सिस्टम" } },
-  ];
 
   return (
     <div className="space-y-6 md:space-y-8 pb-20 animate-fade-in">
@@ -34,7 +30,7 @@ export default function SettingsPage() {
       />
 
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6 items-start">
-        {/* Settings Form Column */}
+        {/* Settings Form Columns (Wider) */}
         <div className="md:col-span-2 space-y-6">
           {/* Language Preference Card */}
           <Card className="rounded-3xl border-border shadow-2xs bg-white dark:bg-card/50">
@@ -73,6 +69,21 @@ export default function SettingsPage() {
             </CardContent>
           </Card>
 
+          {/* User Preferences (Theme, Font Size, Auto Location) */}
+          <UserPreferencesCard />
+
+          {/* Calendar Preferences (Week start, Rahukaal visibility, Lunar Month system) */}
+          <CalendarPreferencesCard />
+
+          {/* Notification Preferences (Push, Ekadashi, Festival, Daily Reminder) */}
+          <NotificationPreferencesCard />
+
+          {/* Data Management (Export, Reset) */}
+          <DataManagementCard />
+        </div>
+
+        {/* Right Side Column (Location Selector & About Info) */}
+        <div className="space-y-6">
           {/* Location Preferences */}
           <Card className="rounded-3xl border-border shadow-2xs bg-white dark:bg-card/50">
             <CardHeader className="pb-3">
@@ -85,7 +96,7 @@ export default function SettingsPage() {
               </CardDescription>
             </CardHeader>
             <CardContent className="p-6 pt-0">
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-1 gap-2">
                 {CITIES.map((city) => {
                   const isSelected = selectedLocation.name === city.name;
                   return (
@@ -108,43 +119,7 @@ export default function SettingsPage() {
             </CardContent>
           </Card>
 
-          {/* Theme Preferences */}
-          <Card className="rounded-3xl border-border shadow-2xs bg-white dark:bg-card/50">
-            <CardHeader className="pb-3">
-              <CardTitle className="text-sm font-extrabold text-foreground flex items-center gap-2">
-                <Monitor size={18} className="text-primary" />
-                <span>{t("settings.appearanceMode")}</span>
-              </CardTitle>
-              <CardDescription className="text-xs">
-                {t("settings.appearanceModeDesc")}
-              </CardDescription>
-            </CardHeader>
-            <CardContent className="p-6 pt-0 flex gap-2">
-              {themeOptions.map((opt) => {
-                const Icon = opt.icon;
-                const isSelected = theme === opt.id;
-                return (
-                  <button
-                    key={opt.id}
-                    onClick={() => setTheme(opt.id)}
-                    className={cn(
-                      "flex-1 flex flex-col items-center justify-center py-3 border text-xs font-extrabold rounded-2xl gap-2 transition-all duration-300 active:scale-95 cursor-pointer",
-                      isSelected
-                        ? "bg-primary/5 dark:bg-primary/10 border-primary/40 text-primary shadow-2xs"
-                        : "border-border hover:bg-muted/40 text-muted-foreground hover:text-foreground"
-                    )}
-                  >
-                    <Icon size={16} />
-                    <span>{opt.label[language]}</span>
-                  </button>
-                );
-              })}
-            </CardContent>
-          </Card>
-        </div>
-
-        {/* Info & Legal Section Column */}
-        <div className="space-y-6">
+          {/* About App Info */}
           <Card className="rounded-3xl border-border shadow-2xs bg-white dark:bg-card/50">
             <CardHeader className="pb-3">
               <CardTitle className="text-sm font-extrabold text-foreground flex items-center gap-2">
@@ -160,7 +135,7 @@ export default function SettingsPage() {
               <div className="space-y-1 bg-muted/50 p-3 rounded-2xl border border-border">
                 <div className="flex justify-between">
                   <span>{t("settings.version")}</span>
-                  <span className="font-extrabold text-foreground">1.0.0-PROD</span>
+                  <span className="font-extrabold text-foreground">0.6.0-PROD</span>
                 </div>
                 <div className="flex justify-between">
                   <span>{t("settings.license")}</span>
@@ -188,8 +163,8 @@ export default function SettingsPage() {
                 </summary>
                 <div className="mt-2.5 text-[11px] text-muted-foreground leading-relaxed font-semibold">
                   {isHindi
-                    ? "हम कोई भी व्यक्तिगत डेटा एकत्र नहीं करते हैं। आपकी थीम, भाषा और स्थान विवरण आपके डिवाइस पर लोकल स्टोरेज (LocalStorage) में सुरक्षित रूप से सहेजे जाते हैं।"
-                    : "We do not collect any personal data. Your theme, language, and calculations location coordinates are stored locally on your device inside LocalStorage."}
+                    ? "हम कोई भी व्यक्तिगत डेटा एकत्र नहीं करते हैं। आपकी थीम, भाषा, स्थान और पसंदीदा विवरण आपके डिवाइस पर लोकल स्टोरेज (LocalStorage) में सुरक्षित रूप से सहेजे जाते हैं।"
+                    : "We do not collect any personal data. Your theme, language, favorite festivals, bookmarks, and coordinate settings are stored locally on your device inside LocalStorage."}
                 </div>
               </details>
 
@@ -225,20 +200,55 @@ export default function SettingsPage() {
                 </div>
               </details>
 
-              {/* GitHub Link */}
-              <div className="flex items-center justify-between font-bold text-xs text-foreground py-1">
-                <span className="flex items-center gap-2">
-                  <Code size={14} className="text-primary" />
-                  {isHindi ? "गीथूब रिपॉजिटरी" : "GitHub Repository"}
-                </span>
-                <a
-                  href="https://github.com/pagalpan/Panchang"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-[10px] font-bold bg-primary/10 text-primary border border-primary/20 px-2 py-1 rounded-lg hover:bg-primary/20 transition-all"
+              {/* Quick Legal Links */}
+              <div className="flex flex-col gap-2 pt-2 border-t border-border/40">
+                <Link
+                  href="/about"
+                  className="flex items-center justify-between font-bold text-xs text-foreground hover:text-primary transition-colors py-1 cursor-pointer"
                 >
-                  {isHindi ? "देखें" : "View Source"}
-                </a>
+                  <span className="flex items-center gap-2">
+                    <Info size={14} className="text-primary" />
+                    {isHindi ? "पंचांग के बारे में" : "About Panchang App"}
+                  </span>
+                  <span className="text-[10px] text-muted-foreground font-bold">→</span>
+                </Link>
+
+                <Link
+                  href="/privacy"
+                  className="flex items-center justify-between font-bold text-xs text-foreground hover:text-primary transition-colors py-1 cursor-pointer"
+                >
+                  <span className="flex items-center gap-2">
+                    <ShieldCheck size={14} className="text-primary" />
+                    {isHindi ? "पूर्ण गोपनीयता नीति" : "Full Privacy Policy"}
+                  </span>
+                  <span className="text-[10px] text-muted-foreground font-bold">→</span>
+                </Link>
+
+                <Link
+                  href="/terms"
+                  className="flex items-center justify-between font-bold text-xs text-foreground hover:text-primary transition-colors py-1 cursor-pointer"
+                >
+                  <span className="flex items-center gap-2">
+                    <FileText size={14} className="text-primary" />
+                    {isHindi ? "पूर्ण सेवा शर्तें" : "Full Terms of Service"}
+                  </span>
+                  <span className="text-[10px] text-muted-foreground font-bold">→</span>
+                </Link>
+
+                <div className="flex items-center justify-between font-bold text-xs text-foreground py-1 pt-2 border-t border-border/40">
+                  <span className="flex items-center gap-2">
+                    <Code size={14} className="text-primary" />
+                    {isHindi ? "गीथूब रिपॉजिटरी" : "GitHub Repository"}
+                  </span>
+                  <a
+                    href="https://github.com/pagalpan/Panchang"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-[10px] font-bold bg-primary/10 text-primary border border-primary/20 px-2.5 py-1 rounded-lg hover:bg-primary/20 transition-all"
+                  >
+                    {isHindi ? "देखें" : "View Source"}
+                  </a>
+                </div>
               </div>
             </CardContent>
           </Card>

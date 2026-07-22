@@ -296,6 +296,8 @@ export default function DayDetailPage({ params }: PageProps) {
                 </ul>
               </CardContent>
             </Card>
+          )}
+        </div>
       </div>
 
       <ShareModal
