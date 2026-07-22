@@ -25,24 +25,35 @@ export const metadata: Metadata = {
   title: "Panchang - Modern Hindu & International Calendar",
   description: "A bilingual Hindu Panchang and Gregorian calendar application calculating Tithis, Nakshatras, Muhurtas, Rahu Kaal, and festivals.",
   metadataBase: new URL("https://panchang-amber.vercel.app"),
+  icons: {
+    icon: [
+      { url: "/icon.png", type: "image/png" },
+      { url: "/logo.png", type: "image/png" },
+    ],
+    shortcut: ["/icon.png"],
+    apple: [
+      { url: "/apple-icon.png", type: "image/png" },
+    ],
+  },
+  manifest: "/manifest.webmanifest",
   openGraph: {
     title: "Panchang - Modern Hindu & International Calendar",
     description: "A bilingual Hindu Panchang and Gregorian calendar application calculating Tithis, Nakshatras, Muhurtas, Rahu Kaal, and festivals.",
     images: [
       {
-        url: "/icon.png",
-        width: 512,
-        height: 512,
-        alt: "Panchang Logo",
+        url: "/logo.png",
+        width: 1024,
+        height: 1024,
+        alt: "Panchang Official Logo",
       },
     ],
     type: "website",
   },
   twitter: {
-    card: "summary",
+    card: "summary_large_image",
     title: "Panchang - Modern Hindu & International Calendar",
     description: "A bilingual Hindu Panchang and Gregorian calendar application calculating Tithis, Nakshatras, Muhurtas, Rahu Kaal, and festivals.",
-    images: ["/icon.png"],
+    images: ["/logo.png"],
   },
 };
 

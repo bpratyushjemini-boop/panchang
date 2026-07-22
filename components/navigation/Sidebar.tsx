@@ -28,16 +28,14 @@ export default function Sidebar() {
     >
       {/* Brand Header */}
       <div className="space-y-10">
-        <Link href="/" className="flex items-center gap-3 px-2 group">
-          <Logo size={40} className="rounded-2xl bg-primary/10 p-1 shadow-subtle transition-transform duration-300 group-hover:scale-105" priority />
-          <div>
-            <h1 className="text-[17px] font-extrabold text-foreground tracking-tight leading-none">
-              Panchang
-            </h1>
-            <span className="text-[10px] font-semibold text-muted-foreground uppercase tracking-[0.12em] block mt-1">
-              {language === "en" ? "Vedic Calendar" : "वैदिक कैलेंडर"}
-            </span>
-          </div>
+        <Link href="/" className="px-2 group block">
+          <Logo
+            size={40}
+            variant="full"
+            subTitle={language === "en" ? "Vedic Calendar" : "वैदिक कैलेंडर"}
+            className="transition-transform duration-300 group-hover:scale-105"
+            priority
+          />
         </Link>
 
         {/* Navigation List */}
