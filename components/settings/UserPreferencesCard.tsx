@@ -50,9 +50,9 @@ export default function UserPreferencesCard() {
   };
 
   return (
-    <Card className="rounded-3xl border-border shadow-2xs bg-white dark:bg-card/50">
+    <Card className="rounded-3xl border-border/90 shadow-paper bg-card">
       <CardHeader className="pb-3">
-        <CardTitle className="text-sm font-extrabold text-foreground flex items-center gap-2">
+        <CardTitle className="text-sm font-black text-foreground flex items-center gap-2">
           <Monitor size={18} className="text-primary" />
           <span>{isHindi ? "उपयोगकर्ता प्राथमिकताएं" : "User Preferences"}</span>
         </CardTitle>
@@ -63,7 +63,7 @@ export default function UserPreferencesCard() {
       <CardContent className="p-6 pt-0 space-y-5 select-none">
         {/* Theme Preference */}
         <div className="space-y-2">
-          <label className="text-xs font-bold text-muted-foreground uppercase tracking-wider block">
+          <label className="text-xs font-black text-muted-foreground uppercase tracking-wider block">
             {isHindi ? "थीम रंग-रूप" : "Appearance Theme"}
           </label>
           <div className="flex gap-2">
@@ -78,10 +78,10 @@ export default function UserPreferencesCard() {
                     setUserPreferences({ theme: opt.id as any });
                   }}
                   className={cn(
-                    "flex-1 flex flex-col items-center justify-center py-2.5 border text-xs font-extrabold rounded-2xl gap-1.5 transition-all duration-200 active:scale-95 cursor-pointer",
+                    "flex-1 flex flex-col items-center justify-center py-2.5 border text-xs font-black rounded-2xl gap-1.5 transition-all duration-200 active:scale-95 cursor-pointer",
                     isSelected
-                      ? "bg-primary/10 border-primary/40 text-primary shadow-2xs"
-                      : "border-border hover:bg-muted/40 text-muted-foreground hover:text-foreground"
+                      ? "bg-primary text-primary-foreground border-primary shadow-2xs"
+                      : "border-border/80 hover:bg-muted text-muted-foreground hover:text-foreground"
                   )}
                 >
                   <Icon size={16} />
@@ -93,8 +93,8 @@ export default function UserPreferencesCard() {
         </div>
 
         {/* Font Size Preference */}
-        <div className="space-y-2 pt-3 border-t border-border/40">
-          <label className="text-xs font-bold text-muted-foreground uppercase tracking-wider flex items-center gap-1.5">
+        <div className="space-y-2 pt-3 border-t border-border/80">
+          <label className="text-xs font-black text-muted-foreground uppercase tracking-wider flex items-center gap-1.5">
             <Type size={14} className="text-primary" />
             {isHindi ? "फ़ॉन्ट का आकार" : "Font Size Scaling"}
           </label>
@@ -106,10 +106,10 @@ export default function UserPreferencesCard() {
                   key={font.id}
                   onClick={() => setUserPreferences({ fontSize: font.id })}
                   className={cn(
-                    "flex-1 py-2 px-3 border text-xs font-extrabold rounded-2xl transition-all duration-200 active:scale-95 cursor-pointer",
+                    "flex-1 py-2 px-3 border text-xs font-black rounded-2xl transition-all duration-200 active:scale-95 cursor-pointer",
                     isSelected
-                      ? "bg-primary/10 border-primary/40 text-primary shadow-2xs"
-                      : "border-border hover:bg-muted/40 text-muted-foreground hover:text-foreground"
+                      ? "bg-primary text-primary-foreground border-primary shadow-2xs"
+                      : "border-border/80 hover:bg-muted text-muted-foreground hover:text-foreground"
                   )}
                 >
                   {font.label[language]}
@@ -120,13 +120,13 @@ export default function UserPreferencesCard() {
         </div>
 
         {/* Auto Location Toggle */}
-        <div className="flex items-center justify-between pt-3 border-t border-border/40">
+        <div className="flex items-center justify-between pt-3 border-t border-border/80">
           <div className="space-y-0.5">
-            <span className="text-xs font-extrabold text-foreground flex items-center gap-1.5">
+            <span className="text-xs font-black text-foreground flex items-center gap-1.5">
               <Navigation size={14} className="text-primary" />
               {isHindi ? "स्वचालित स्थान पहचान" : "Auto Location Detection"}
             </span>
-            <p className="text-[11px] text-muted-foreground font-medium">
+            <p className="text-[11px] text-muted-foreground font-semibold">
               {isHindi ? "जीपीएस निर्देशांक का उपयोग करके स्थानीय सूर्योदय/सूर्यास्त प्राप्त करें" : "Use device GPS to calculate precise local solar timings"}
             </p>
           </div>
@@ -134,13 +134,13 @@ export default function UserPreferencesCard() {
           <button
             onClick={handleAutoLocationToggle}
             className={cn(
-              "w-11 h-6 rounded-full transition-colors relative duration-300 p-0.5 cursor-pointer shrink-0",
-              userPreferences.autoLocation ? "bg-primary" : "bg-muted-foreground/30"
+              "w-11 h-6 rounded-full transition-colors relative duration-300 p-0.5 cursor-pointer shrink-0 shadow-2xs",
+              userPreferences.autoLocation ? "bg-primary" : "bg-muted-foreground/40"
             )}
           >
             <div
               className={cn(
-                "w-5 h-5 bg-white rounded-full transition-transform duration-300 shadow-md",
+                "w-5 h-5 bg-card rounded-full transition-transform duration-300 shadow-md",
                 userPreferences.autoLocation ? "translate-x-5" : "translate-x-0"
               )}
             />

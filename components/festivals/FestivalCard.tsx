@@ -57,14 +57,14 @@ export default function FestivalCard({ festival }: FestivalCardProps) {
 
   return (
     <Link href={`/festivals/${festival.id}`} className="block group">
-      <Card className="rounded-3xl border-border overflow-hidden transition-all duration-300 group-hover:border-primary/40 group-hover:-translate-y-1 shadow-2xs group-hover:shadow-md bg-white dark:bg-card/50">
+      <Card className="rounded-3xl border border-border/90 overflow-hidden transition-all duration-300 group-hover:border-primary/40 group-hover:-translate-y-1 shadow-paper hover:shadow-heritage bg-card">
         <CardContent className="p-5 flex items-center justify-between gap-4">
           <div className="space-y-2 flex-1">
             {/* Header info */}
             <div className="flex items-center gap-2 flex-wrap">
               <span
                 className={cn(
-                  "text-[10px] font-bold px-2 py-0.5 rounded-full border tracking-wider",
+                  "text-[10px] font-black px-2.5 py-0.5 rounded-full border tracking-wider",
                   getTypeStyles(festival.type)
                 )}
               >
@@ -77,18 +77,18 @@ export default function FestivalCard({ festival }: FestivalCardProps) {
             </div>
 
             {/* Festival Name */}
-            <h3 className="text-base md:text-lg font-extrabold text-foreground group-hover:text-primary transition-colors duration-300">
+            <h3 className="text-base md:text-lg font-black text-foreground group-hover:text-primary transition-colors duration-300">
               {festival.name[language]}
             </h3>
 
             {/* Snippet Description */}
-            <p className="text-xs text-muted-foreground line-clamp-1 font-medium">
+            <p className="text-xs text-muted-foreground line-clamp-1 font-semibold">
               {festival.description[language]}
             </p>
           </div>
 
           {/* Action indicator */}
-          <div className="p-2 hover:bg-primary/10 group-hover:text-primary text-muted-foreground rounded-full transition-all duration-300 group-hover:scale-105 border border-border group-hover:border-primary/20">
+          <div className="p-2.5 hover:bg-primary/10 group-hover:text-primary text-muted-foreground rounded-full transition-all duration-300 group-hover:scale-105 border border-border/80 group-hover:border-primary/30 shadow-2xs">
             <ChevronRight size={16} />
           </div>
         </CardContent>

@@ -74,7 +74,7 @@ export default function AIPage() {
       />
 
       {/* Main Chat Interface Container */}
-      <Card className="flex-1 flex flex-col min-h-0 border-border bg-white dark:bg-card/30 shadow-subtle rounded-3xl overflow-hidden relative">
+      <Card className="flex-1 flex flex-col min-h-0 border-border/90 bg-card shadow-paper rounded-3xl overflow-hidden relative">
         {/* Messages list */}
         <ChatMessages
           messages={messages}
@@ -84,7 +84,7 @@ export default function AIPage() {
 
         {/* Error state indicator */}
         {error && (
-          <div className="px-4 py-2 bg-destructive/10 text-destructive text-[11px] font-bold text-center border-t border-destructive/20 animate-fade-in shrink-0">
+          <div className="px-4 py-2 bg-destructive/15 text-destructive text-[11px] font-black text-center border-t border-destructive/20 animate-fade-in shrink-0">
             {error}
           </div>
         )}

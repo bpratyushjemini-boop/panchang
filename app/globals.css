@@ -35,6 +35,7 @@
   --color-secondary: var(--secondary);
   --color-primary-foreground: var(--primary-foreground);
   --color-primary: var(--primary);
+  --color-highlight: var(--highlight);
   --color-popover-foreground: var(--popover-foreground);
   --color-popover: var(--popover);
   --color-card-foreground: var(--card-foreground);
@@ -47,84 +48,89 @@
   --radius-3xl: calc(var(--radius) * 2.2);
   --radius-4xl: calc(var(--radius) * 2.6);
 
-  /* Design System Premium Shadows (Apple & Material-inspired) */
-  --shadow-subtle: 0 2px 8px rgba(0, 0, 0, 0.04);
-  --shadow-card: 0 8px 24px -4px rgba(0, 0, 0, 0.04), 0 2px 8px -2px rgba(0, 0, 0, 0.02);
-  --shadow-glass: 0 8px 32px 0 rgba(0, 0, 0, 0.08);
-  --shadow-premium: 0 20px 40px -15px rgba(0, 0, 0, 0.05);
+  /* Traditional Heritage Shadows & Paper Textures */
+  --shadow-paper: 0 4px 20px -2px rgba(182, 110, 65, 0.08), 0 2px 6px -1px rgba(68, 47, 35, 0.04);
+  --shadow-card: 0 8px 24px -4px rgba(68, 47, 35, 0.06), 0 2px 8px -2px rgba(68, 47, 35, 0.03);
+  --shadow-heritage: 0 12px 32px -4px rgba(0, 0, 0, 0.35), 0 4px 12px -2px rgba(194, 136, 64, 0.15);
+  --shadow-gold-glow: 0 0 20px 2px rgba(218, 165, 32, 0.25);
+  --shadow-terracotta-glow: 0 0 20px 2px rgba(182, 110, 65, 0.25);
 
-  /* Design System Apple-inspired Transitions */
+  /* Design System Smooth Transitions */
   --transition-spring: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
   --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 :root {
-  --background: oklch(0.985 0.002 240); /* Soft light grey #FAFAFA */
-  --foreground: oklch(0.145 0.015 240);  /* Deeper slate for better contrast */
-  --card: oklch(1 0 0);                  /* Pure white #FFFFFF */
-  --card-foreground: oklch(0.145 0.015 240);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.145 0.015 240);
-  --primary: oklch(0.646 0.222 41.116);  /* Orange #F97316 */
-  --primary-foreground: oklch(1 0 0);     /* White text */
-  --secondary: oklch(0.95 0.01 41.116);  /* Very soft orange-grey */
-  --secondary-foreground: oklch(0.646 0.222 41.116);
-  --muted: oklch(0.96 0.005 240);
-  --muted-foreground: oklch(0.45 0.015 240); /* Slightly darker for better readability */
-  --accent: oklch(0.97 0.01 41.116);
-  --accent-foreground: oklch(0.646 0.222 41.116);
-  --destructive: oklch(0.577 0.245 27.325);
-  --border: oklch(0.92 0.005 240);       /* Slightly more visible borders */
-  --input: oklch(0.92 0.005 240);
-  --ring: oklch(0.646 0.222 41.116 / 50%);
-  --chart-1: oklch(0.646 0.222 41.116);
-  --chart-2: oklch(0.556 0 0);
-  --chart-3: oklch(0.439 0 0);
-  --chart-4: oklch(0.371 0 0);
-  --chart-5: oklch(0.269 0 0);
-  --radius: 1.25rem;                     /* Prompts rounded-3xl look on containers */
-  --sidebar: oklch(0.985 0.002 240);
-  --sidebar-foreground: oklch(0.145 0.015 240);
-  --sidebar-primary: oklch(0.646 0.222 41.116);
-  --sidebar-primary-foreground: oklch(1 0 0);
-  --sidebar-accent: oklch(0.95 0.01 41.116);
-  --sidebar-accent-foreground: oklch(0.646 0.222 41.116);
-  --sidebar-border: oklch(0.92 0.005 240);
-  --sidebar-ring: oklch(0.646 0.222 41.116 / 50%);
+  /* LIGHT THEME: Sun-Drenched Earth Palette */
+  --background: #FAF6F0;           /* Warm sunlit off-white */
+  --foreground: #442F23;           /* Deep earth dark brown */
+  --card: #FFFDF9;                 /* Handmade paper white */
+  --card-foreground: #442F23;
+  --popover: #FFFDF9;
+  --popover-foreground: #442F23;
+  --primary: #B66E41;              /* Rich Terracotta / Sienna */
+  --primary-foreground: #FFFFFF;
+  --secondary: #E8C39E;            /* Warm Sand / Ochre */
+  --secondary-foreground: #442F23;
+  --muted: #F3ECE2;                /* Warm soft taupe */
+  --muted-foreground: #785D4D;      /* Sandstone brown */
+  --accent: #DAA520;               /* Goldenrod / Warm Gold */
+  --accent-foreground: #442F23;
+  --highlight: #D36228;            /* Warm Burnt Orange */
+  --destructive: #C0392B;
+  --border: #EADBC8;               /* Natural paper subtle border */
+  --input: #EADBC8;
+  --ring: #B66E41;
+  --chart-1: #B66E41;
+  --chart-2: #DAA520;
+  --chart-3: #D36228;
+  --chart-4: #E8C39E;
+  --chart-5: #785D4D;
+  --radius: 1.25rem;
+  --sidebar: #FAF6F0;
+  --sidebar-foreground: #442F23;
+  --sidebar-primary: #B66E41;
+  --sidebar-primary-foreground: #FFFFFF;
+  --sidebar-accent: #F3ECE2;
+  --sidebar-accent-foreground: #442F23;
+  --sidebar-border: #EADBC8;
+  --sidebar-ring: #B66E41;
 }
 
 .dark {
-  --background: oklch(0.08 0.015 250);    /* Deep rich slate #0B0F19 */
-  --foreground: oklch(0.95 0.005 250);    /* Soft white #F1F5F9 */
-  --card: oklch(0.12 0.018 250);          /* Lighter slate card #111827 */
-  --card-foreground: oklch(0.95 0.005 250);
-  --popover: oklch(0.12 0.018 250);
-  --popover-foreground: oklch(0.95 0.005 250);
-  --primary: oklch(0.646 0.222 41.116);   /* Orange remains #F97316 */
-  --primary-foreground: oklch(1 0 0);
-  --secondary: oklch(0.18 0.02 250);
-  --secondary-foreground: oklch(0.95 0.005 250);
-  --muted: oklch(0.18 0.02 250);
-  --muted-foreground: oklch(0.55 0.015 250);
-  --accent: oklch(0.18 0.02 250);
-  --accent-foreground: oklch(0.95 0.005 250);
-  --destructive: oklch(0.704 0.191 22.216);
-  --border: oklch(0.22 0.02 250 / 60%);  /* Very subtle borders in dark mode */
-  --input: oklch(0.22 0.02 250 / 60%);
-  --ring: oklch(0.646 0.222 41.116 / 50%);
-  --chart-1: oklch(0.646 0.222 41.116);
-  --chart-2: oklch(0.556 0 0);
-  --chart-3: oklch(0.439 0 0);
-  --chart-4: oklch(0.371 0 0);
-  --chart-5: oklch(0.269 0 0);
-  --sidebar: oklch(0.12 0.018 250);
-  --sidebar-foreground: oklch(0.95 0.005 250);
-  --sidebar-primary: oklch(0.646 0.222 41.116);
-  --sidebar-primary-foreground: oklch(1 0 0);
-  --sidebar-accent: oklch(0.18 0.02 250);
-  --sidebar-accent-foreground: oklch(0.95 0.005 250);
-  --sidebar-border: oklch(0.22 0.02 250 / 60%);
-  --sidebar-ring: oklch(0.646 0.222 41.116 / 50%);
+  /* DARK THEME: Royal Heritage Palette */
+  --background: #1C1816;           /* Deep warm charcoal (NO pure black) */
+  --foreground: #F8F1E4;           /* Warm ivory / parchment cream */
+  --card: #2D2621;                 /* Heritage brown card */
+  --card-foreground: #F8F1E4;
+  --popover: #2D2621;
+  --popover-foreground: #F8F1E4;
+  --primary: #C28840;              /* Warm Royal Antique Gold */
+  --primary-foreground: #1C1816;
+  --secondary: #3E322A;            /* Rich Heritage Brown */
+  --secondary-foreground: #F8F1E4;
+  --muted: #352C26;                /* Dark warm taupe */
+  --muted-foreground: #CBBBAA;      /* Soft sand cream */
+  --accent: #B45A2A;               /* Burnt Terracotta / Deep Copper */
+  --accent-foreground: #F8F1E4;
+  --highlight: #E29547;            /* Warm Gold Highlight */
+  --destructive: #E74C3C;
+  --border: #423730;               /* Warm dark border */
+  --input: #423730;
+  --ring: #C28840;
+  --chart-1: #C28840;
+  --chart-2: #B45A2A;
+  --chart-3: #E29547;
+  --chart-4: #3E322A;
+  --chart-5: #CBBBAA;
+  --sidebar: #241F1C;
+  --sidebar-foreground: #F8F1E4;
+  --sidebar-primary: #C28840;
+  --sidebar-primary-foreground: #1C1816;
+  --sidebar-accent: #3E322A;
+  --sidebar-accent-foreground: #F8F1E4;
+  --sidebar-border: #423730;
+  --sidebar-ring: #C28840;
 }
 
 @layer base {
@@ -137,24 +143,24 @@
     -moz-osx-font-smoothing: grayscale;
   }
   body {
-    @apply bg-background text-foreground;
+    @apply bg-background text-foreground transition-colors duration-300;
     text-rendering: optimizeLegibility;
   }
 
   /* Accessible focus ring for keyboard navigation */
   :focus-visible {
-    @apply outline-2 outline-offset-2 outline-primary/60;
+    @apply outline-2 outline-offset-2 outline-primary/80;
   }
 
-  /* Selection highlight using brand color */
+  /* Selection highlight using brand warm sienna */
   ::selection {
-    background-color: oklch(0.646 0.222 41.116 / 15%);
+    background-color: rgba(182, 110, 65, 0.25);
     color: inherit;
   }
 }
 
 /* ──────────────────────────────────────────── */
-/* Custom Animations & Utilities               */
+/* Custom Animations & Traditional Utilities    */
 /* ──────────────────────────────────────────── */
 
 @keyframes fade-in {
@@ -167,12 +173,32 @@
   to   { opacity: 1; transform: translateY(0); }
 }
 
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
 .animate-fade-in {
   animation: fade-in 0.4s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
 .animate-slide-up {
   animation: slide-up 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-shimmer {
+  background: linear-gradient(90deg, rgba(234,219,200,0.2) 0%, rgba(218,165,32,0.15) 50%, rgba(234,219,200,0.2) 100%);
+  background-size: 200% 100%;
+  animation: shimmer 2s infinite linear;
+}
+
+/* Paper card border texture effect */
+.paper-card {
+  @apply bg-card text-card-foreground border border-border/80 rounded-3xl shadow-xs transition-all duration-300 hover:shadow-md hover:border-primary/30;
+}
+
+.heritage-gold-border {
+  border-image: linear-gradient(to right, #DAA520, #B66E41, #DAA520) 1;
 }
 
 /* Staggered animation delays for list items */
@@ -189,7 +215,6 @@
     font-size: 12pt !important;
   }
   
-  /* Hide navigation, buttons, controls, and widgets during print */
   nav,
   header,
   button,
@@ -203,7 +228,6 @@
     display: none !important;
   }
   
-  /* Reset shadows and borders for paper output */
   .card,
   div[class*="border-border"],
   div[class*="shadow-subtle"],
@@ -214,11 +238,10 @@
     page-break-inside: avoid;
   }
 
-  /* Clear absolute layout heights to allow standard flow page printing */
   main,
   div {
     height: auto !important;
     max-height: none !important;
     overflow: visible !important;
   }
-}
+}

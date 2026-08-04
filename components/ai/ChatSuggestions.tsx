@@ -91,10 +91,10 @@ export default function ChatSuggestions({ onSelectPrompt }: ChatSuggestionsProps
   }, [selectedDate, selectedLocation, favorites]);
 
   return (
-    <div className="px-4 py-3 space-y-4 animate-fade-in stagger-2 select-none shrink-0 border-t border-border bg-slate-50/50 dark:bg-slate-900/10">
+    <div className="px-4 py-3 space-y-4 animate-fade-in stagger-2 select-none shrink-0 border-t border-border/80 bg-muted/30">
       {/* Dynamic Suggestions List */}
       <div className="space-y-2">
-        <h4 className="text-[10px] font-bold text-primary uppercase tracking-[0.14em] px-1">
+        <h4 className="text-[10px] font-black text-primary uppercase tracking-[0.16em] px-1">
           {isHindi ? "स्मार्ट सुझाव" : "Smart AI Suggestions"}
         </h4>
         <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
@@ -105,12 +105,12 @@ export default function ChatSuggestions({ onSelectPrompt }: ChatSuggestionsProps
               <button
                 key={item.id}
                 onClick={() => onSelectPrompt(item.prompt[language])}
-                className="flex items-center gap-2 p-2.5 bg-white dark:bg-card border border-border hover:border-primary/20 rounded-xl text-left transition-all duration-300 hover:shadow-2xs active:scale-[0.98] cursor-pointer group min-w-0"
+                className="flex items-center gap-2 p-2.5 bg-card border border-border/80 hover:border-primary/40 rounded-xl text-left transition-all duration-300 shadow-2xs hover:shadow-paper active:scale-[0.98] cursor-pointer group min-w-0"
               >
-                <div className="p-1.5 rounded-lg bg-primary/5 text-primary group-hover:bg-primary/10 shrink-0 transition-colors">
-                  <IconComponent size={12} strokeWidth={2.2} />
+                <div className="p-1.5 rounded-lg bg-primary/10 text-primary group-hover:bg-primary/20 shrink-0 transition-colors">
+                  <IconComponent size={12} strokeWidth={2.4} />
                 </div>
-                <span className="text-[11px] font-bold text-foreground leading-tight truncate">
+                <span className="text-[11px] font-black text-foreground leading-tight truncate">
                   {item.label[language]}
                 </span>
               </button>

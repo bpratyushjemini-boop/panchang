@@ -155,7 +155,7 @@ export default function ShareModal({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/45 dark:bg-slate-950/65 backdrop-blur-xs animate-fade-in no-print">
-      <Card className="w-full max-w-sm rounded-3xl border-border bg-white dark:bg-card shadow-glass relative overflow-hidden animate-slide-up">
+      <Card className="w-full max-w-sm rounded-3xl border-border/90 bg-card shadow-paper relative overflow-hidden animate-slide-up">
         {/* Close Button */}
         <button
           onClick={onClose}
@@ -166,7 +166,7 @@ export default function ShareModal({
 
         <CardContent className="p-6 space-y-6">
           <div className="text-center space-y-1">
-            <h3 className="text-base font-extrabold text-foreground">{isHindi ? "साझा करें" : "Share Details"}</h3>
+            <h3 className="text-base font-black text-foreground">{isHindi ? "साझा करें" : "Share Details"}</h3>
             <p className="text-xs text-muted-foreground font-semibold truncate px-6">{title}</p>
           </div>
 
@@ -180,12 +180,12 @@ export default function ShareModal({
                 height={150}
                 className="rounded-lg shadow-xs border border-border"
               />
-              <span className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest text-center select-text">
+              <span className="text-[10px] font-black text-muted-foreground uppercase tracking-widest text-center select-text">
                 {isHindi ? "स्कैन करके मोबाइल पर खोलें" : "Scan to open on mobile"}
               </span>
             </div>
           ) : (
-            <div className="p-4 border border-border bg-muted/20 rounded-2xl text-xs text-muted-foreground font-medium max-h-24 overflow-y-auto leading-relaxed select-text">
+            <div className="p-4 border border-border/80 bg-muted/40 rounded-2xl text-xs text-muted-foreground font-semibold max-h-24 overflow-y-auto leading-relaxed select-text shadow-2xs">
               {detailsText}
             </div>
           )}
@@ -194,7 +194,7 @@ export default function ShareModal({
           <div className="grid grid-cols-2 gap-2">
             <button
               onClick={handleCopy}
-              className="flex items-center justify-center gap-2 p-3 bg-muted/30 border border-border rounded-xl text-xs font-bold text-foreground hover:bg-muted active:scale-95 transition-all cursor-pointer"
+              className="flex items-center justify-center gap-2 p-3 bg-card border border-border/80 rounded-xl text-xs font-black text-foreground hover:bg-muted active:scale-95 transition-all cursor-pointer shadow-2xs"
             >
               {copied ? (
                 <>
@@ -211,7 +211,7 @@ export default function ShareModal({
 
             <button
               onClick={handleNativeShare}
-              className="flex items-center justify-center gap-2 p-3 bg-muted/30 border border-border rounded-xl text-xs font-bold text-foreground hover:bg-muted active:scale-95 transition-all cursor-pointer"
+              className="flex items-center justify-center gap-2 p-3 bg-card border border-border/80 rounded-xl text-xs font-black text-foreground hover:bg-muted active:scale-95 transition-all cursor-pointer shadow-2xs"
             >
               <Share2 size={14} className="text-primary" />
               <span>{isHindi ? "भेजें" : "Native Share"}</span>
@@ -219,20 +219,20 @@ export default function ShareModal({
 
             <button
               onClick={() => setShowQR(!showQR)}
-              className={`flex items-center justify-center gap-2 p-3 border rounded-xl text-xs font-bold active:scale-95 transition-all cursor-pointer ${
+              className={`flex items-center justify-center gap-2 p-3 border rounded-xl text-xs font-black active:scale-95 transition-all cursor-pointer shadow-2xs ${
                 showQR
-                  ? "bg-primary/6 text-primary border-primary/20"
-                  : "bg-muted/30 border-border text-foreground hover:bg-muted"
+                  ? "bg-primary/10 text-primary border-primary/30"
+                  : "bg-card border-border/80 text-foreground hover:bg-muted"
               }`}
             >
-              <QrCode size={14} className={showQR ? "text-primary" : "text-primary"} />
+              <QrCode size={14} className="text-primary" />
               <span>{isHindi ? "क्यूआर कोड" : "QR Code"}</span>
             </button>
 
             <button
               onClick={handleExportCard}
               disabled={exporting}
-              className="flex items-center justify-center gap-2 p-3 bg-muted/30 border border-border rounded-xl text-xs font-bold text-foreground hover:bg-muted active:scale-95 transition-all cursor-pointer disabled:opacity-50"
+              className="flex items-center justify-center gap-2 p-3 bg-card border border-border/80 rounded-xl text-xs font-black text-foreground hover:bg-muted active:scale-95 transition-all cursor-pointer disabled:opacity-50 shadow-2xs"
             >
               <Download size={14} className="text-primary" />
               <span>{exporting ? (isHindi ? "निर्यात..." : "Exporting...") : (isHindi ? "इमेज डाउनलोड" : "Export Image")}</span>
@@ -240,7 +240,7 @@ export default function ShareModal({
           </div>
 
           {/* Deep link info */}
-          <div className="text-center pt-2 border-t border-border/40">
+          <div className="text-center pt-2 border-t border-border/60">
             <span className="text-[10px] font-semibold text-muted-foreground/60 block select-text truncate">
               {deepLink}
             </span>

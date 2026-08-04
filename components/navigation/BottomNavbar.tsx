@@ -13,7 +13,7 @@ export default function BottomNavbar() {
   return (
     <div className="fixed bottom-0 left-0 right-0 z-50 flex justify-center pointer-events-none md:hidden pb-[env(safe-area-inset-bottom,8px)]">
       <nav
-        className="flex items-center justify-around w-full max-w-md mx-4 mb-3 px-2 py-1.5 bg-white/80 dark:bg-card/80 backdrop-blur-2xl backdrop-saturate-150 border border-border/60 shadow-glass rounded-[28px] pointer-events-auto"
+        className="flex items-center justify-around w-full max-w-md mx-3 mb-2.5 px-2 py-1.5 bg-card/85 backdrop-blur-2xl backdrop-saturate-150 border border-border/60 shadow-paper rounded-[26px] pointer-events-auto"
         role="navigation"
         aria-label="Mobile Navigation"
       >
@@ -29,7 +29,7 @@ export default function BottomNavbar() {
               key={item.href}
               href={item.href}
               className={cn(
-                "relative flex flex-col items-center justify-center min-w-[56px] py-2 px-2 rounded-2xl transition-all duration-300 ease-out group",
+                "relative flex flex-col items-center justify-center min-w-[52px] py-1.5 px-2 rounded-2xl transition-all duration-300 ease-out group cursor-pointer",
                 isActive
                   ? "text-primary"
                   : "text-muted-foreground active:text-foreground"
@@ -37,25 +37,29 @@ export default function BottomNavbar() {
               aria-current={isActive ? "page" : undefined}
               aria-label={item.label.en}
             >
-              {/* Active background indicator */}
+              {/* Active background pill */}
               {isActive && (
-                <span className="absolute inset-1 bg-primary/8 rounded-xl animate-fade-in" />
+                <span className="absolute inset-0 bg-primary/10 border border-primary/15 rounded-2xl animate-fade-in" />
               )}
               <Icon
-                size={22}
+                size={20}
                 className={cn(
                   "relative z-10 transition-all duration-300",
-                  isActive ? "stroke-[2.4px]" : "stroke-[1.6px]"
+                  isActive ? "stroke-[2.2px] text-primary" : "stroke-[1.6px]"
                 )}
               />
               <span
                 className={cn(
-                  "relative z-10 text-[10px] mt-1 tracking-wide leading-none",
-                  isActive ? "font-bold" : "font-medium"
+                  "relative z-10 text-[9.5px] mt-0.5 tracking-wide leading-none",
+                  isActive ? "font-bold text-primary" : "font-semibold"
                 )}
               >
                 {item.label[language]}
               </span>
+              {/* Active dot indicator */}
+              {isActive && (
+                <span className="relative z-10 w-1 h-1 rounded-full bg-primary mt-0.5 animate-fade-in" />
+              )}
             </Link>
           );
         })}

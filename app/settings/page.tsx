@@ -33,13 +33,13 @@ export default function SettingsPage() {
         {/* Settings Form Columns (Wider) */}
         <div className="md:col-span-2 space-y-6">
           {/* Language Preference Card */}
-          <Card className="rounded-3xl border-border shadow-2xs bg-white dark:bg-card/50">
+          <Card className="rounded-3xl border-border/90 shadow-paper bg-card">
             <CardHeader className="pb-3">
-              <CardTitle className="text-sm font-extrabold text-foreground flex items-center gap-2">
+              <CardTitle className="text-sm font-black text-foreground flex items-center gap-2">
                 <Globe size={18} className="text-primary" />
                 <span>{t("settings.langSelection")}</span>
               </CardTitle>
-              <CardDescription className="text-xs">
+              <CardDescription className="text-xs font-semibold">
                 {t("settings.langSelectionDesc")}
               </CardDescription>
             </CardHeader>
@@ -47,10 +47,10 @@ export default function SettingsPage() {
               <button
                 onClick={() => setLanguage("en")}
                 className={cn(
-                  "flex-1 py-3 px-4 border text-xs font-extrabold rounded-2xl transition-all duration-300 active:scale-95 cursor-pointer",
+                  "flex-1 py-3 px-4 border text-xs font-black rounded-2xl transition-all duration-300 active:scale-95 cursor-pointer shadow-2xs",
                   language === "en"
-                    ? "bg-primary border-primary text-primary-foreground shadow-xs"
-                    : "border-border hover:bg-muted/40 text-muted-foreground hover:text-foreground"
+                    ? "bg-primary border-primary text-primary-foreground shadow-paper"
+                    : "border-border/80 hover:bg-muted text-muted-foreground hover:text-foreground"
                 )}
               >
                 English
@@ -58,10 +58,10 @@ export default function SettingsPage() {
               <button
                 onClick={() => setLanguage("hi")}
                 className={cn(
-                  "flex-1 py-3 px-4 border text-xs font-extrabold rounded-2xl transition-all duration-300 active:scale-95 cursor-pointer",
+                  "flex-1 py-3 px-4 border text-xs font-black rounded-2xl transition-all duration-300 active:scale-95 cursor-pointer shadow-2xs",
                   language === "hi"
-                    ? "bg-primary border-primary text-primary-foreground shadow-xs"
-                    : "border-border hover:bg-muted/40 text-muted-foreground hover:text-foreground"
+                    ? "bg-primary border-primary text-primary-foreground shadow-paper"
+                    : "border-border/80 hover:bg-muted text-muted-foreground hover:text-foreground"
                 )}
               >
                 हिन्दी (Hindi)
@@ -85,13 +85,13 @@ export default function SettingsPage() {
         {/* Right Side Column (Location Selector & About Info) */}
         <div className="space-y-6">
           {/* Location Preferences */}
-          <Card className="rounded-3xl border-border shadow-2xs bg-white dark:bg-card/50">
+          <Card className="rounded-3xl border-border/90 shadow-paper bg-card">
             <CardHeader className="pb-3">
-              <CardTitle className="text-sm font-extrabold text-foreground flex items-center gap-2">
+              <CardTitle className="text-sm font-black text-foreground flex items-center gap-2">
                 <MapPin size={18} className="text-primary" />
                 <span>{t("settings.locationSelection")}</span>
               </CardTitle>
-              <CardDescription className="text-xs">
+              <CardDescription className="text-xs font-semibold">
                 {t("settings.locationSelectionDesc")}
               </CardDescription>
             </CardHeader>
@@ -104,14 +104,14 @@ export default function SettingsPage() {
                       key={city.name}
                       onClick={() => setSelectedLocation(city)}
                       className={cn(
-                        "w-full text-left py-2.5 px-4 border text-xs font-bold rounded-xl transition-all duration-300 active:scale-98 flex items-center justify-between cursor-pointer",
+                        "w-full text-left py-2.5 px-4 border text-xs font-black rounded-xl transition-all duration-300 active:scale-98 flex items-center justify-between cursor-pointer shadow-2xs",
                         isSelected
-                          ? "bg-primary/5 dark:bg-primary/10 border-primary/40 text-primary"
-                          : "border-border/60 hover:bg-muted/30 text-muted-foreground hover:text-foreground"
+                          ? "bg-primary/10 border-primary/40 text-primary"
+                          : "border-border/70 hover:bg-muted/50 text-muted-foreground hover:text-foreground"
                       )}
                     >
                       <span>{city.name}</span>
-                      {isSelected && <span className="w-1.5 h-1.5 rounded-full bg-primary block" />}
+                      {isSelected && <span className="w-2 h-2 rounded-full bg-primary block shadow-2xs" />}
                     </button>
                   );
                 })}
@@ -120,9 +120,9 @@ export default function SettingsPage() {
           </Card>
 
           {/* About App Info */}
-          <Card className="rounded-3xl border-border shadow-2xs bg-white dark:bg-card/50">
+          <Card className="rounded-3xl border-border/90 shadow-paper bg-card">
             <CardHeader className="pb-3">
-              <CardTitle className="text-sm font-extrabold text-foreground flex items-center gap-2">
+              <CardTitle className="text-sm font-black text-foreground flex items-center gap-2">
                 <Info size={18} className="text-primary" />
                 <span>{t("settings.aboutTitle")}</span>
               </CardTitle>
@@ -132,25 +132,25 @@ export default function SettingsPage() {
                 {t("settings.aboutDesc")}
               </p>
               
-              <div className="space-y-1 bg-muted/50 p-3 rounded-2xl border border-border">
+              <div className="space-y-1 bg-muted/60 p-3.5 rounded-2xl border border-border/80">
                 <div className="flex justify-between">
                   <span>{t("settings.version")}</span>
-                  <span className="font-extrabold text-foreground">0.6.0-PROD</span>
+                  <span className="font-black text-foreground">0.6.0-PROD</span>
                 </div>
                 <div className="flex justify-between">
                   <span>{t("settings.license")}</span>
-                  <span className="font-extrabold text-foreground">MIT Commercial</span>
+                  <span className="font-black text-foreground">MIT Commercial</span>
                 </div>
                 <div className="flex justify-between">
                   <span>{t("settings.developerTeam")}</span>
-                  <span className="font-extrabold text-foreground">Advanced Agentic Coding</span>
+                  <span className="font-black text-foreground">Advanced Agentic Coding</span>
                 </div>
               </div>
             </CardContent>
           </Card>
 
           {/* Legal Accordion card */}
-          <Card className="rounded-3xl border-border shadow-2xs bg-white dark:bg-card/50">
+          <Card className="rounded-3xl border-border/90 shadow-paper bg-card">
             <CardContent className="p-5 space-y-4">
               {/* Privacy Policy */}
               <details className="group border-b border-border/60 pb-3 [&_summary::-webkit-details-marker]:hidden">
@@ -201,7 +201,7 @@ export default function SettingsPage() {
               </details>
 
               {/* Quick Legal Links */}
-              <div className="flex flex-col gap-2 pt-2 border-t border-border/40">
+              <div className="flex flex-col gap-2 pt-2 border-t border-border/60">
                 <Link
                   href="/about"
                   className="flex items-center justify-between font-bold text-xs text-foreground hover:text-primary transition-colors py-1 cursor-pointer"
@@ -235,7 +235,7 @@ export default function SettingsPage() {
                   <span className="text-[10px] text-muted-foreground font-bold">→</span>
                 </Link>
 
-                <div className="flex items-center justify-between font-bold text-xs text-foreground py-1 pt-2 border-t border-border/40">
+                <div className="flex items-center justify-between font-bold text-xs text-foreground py-1 pt-2 border-t border-border/60">
                   <span className="flex items-center gap-2">
                     <Code size={14} className="text-primary" />
                     {isHindi ? "गीथूब रिपॉजिटरी" : "GitHub Repository"}
@@ -244,7 +244,7 @@ export default function SettingsPage() {
                     href="https://github.com/pagalpan/Panchang"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-[10px] font-bold bg-primary/10 text-primary border border-primary/20 px-2.5 py-1 rounded-lg hover:bg-primary/20 transition-all"
+                    className="text-[10px] font-black bg-primary/10 text-primary border border-primary/20 px-2.5 py-1 rounded-lg hover:bg-primary/20 transition-all shadow-2xs"
                   >
                     {isHindi ? "देखें" : "View Source"}
                   </a>

@@ -16,7 +16,7 @@ export default function Home() {
   const { dashboardWidgets } = useApp();
 
   return (
-    <div className="space-y-6 md:space-y-8 pb-10">
+    <div className="space-y-5 md:space-y-7 pb-10">
       {/* 1. App Header & Gregorian Date (with Bookmark) */}
       <Header />
 
@@ -33,9 +33,9 @@ export default function Home() {
       {dashboardWidgets.panchang !== false && <PanchangCard />}
 
       {/* 6. Secondary Widgets Grid */}
-      <div className="grid grid-cols-1 lg:grid-cols-5 gap-6 items-start">
+      <div className="grid grid-cols-1 lg:grid-cols-5 gap-5 items-start">
         {/* Left Column (wider): Today's Event + Choghadiya + Quick Actions */}
-        <div className="lg:col-span-3 space-y-6">
+        <div className="lg:col-span-3 space-y-5">
           {dashboardWidgets.festivals !== false && <TodayFestivalCard />}
           
           {/* Dynamic Choghadiya Timings */}

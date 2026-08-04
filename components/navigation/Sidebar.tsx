@@ -22,18 +22,18 @@ export default function Sidebar() {
 
   return (
     <aside
-      className="hidden md:flex flex-col w-[260px] h-screen sticky top-0 border-r border-border bg-background px-5 py-8 justify-between select-none shrink-0"
+      className="hidden md:flex flex-col w-[264px] h-screen sticky top-0 border-r border-sidebar-border bg-sidebar px-5 py-7 justify-between select-none shrink-0"
       role="navigation"
       aria-label="Main Navigation"
     >
       {/* Brand Header */}
-      <div className="space-y-10">
-        <Link href="/" className="px-2 group block">
+      <div className="space-y-8">
+        <Link href="/" className="px-2.5 group block">
           <Logo
             size={40}
             variant="full"
             subTitle={language === "en" ? "Vedic Calendar" : "वैदिक कैलेंडर"}
-            className="transition-transform duration-300 group-hover:scale-105"
+            className="transition-all duration-500 group-hover:scale-[1.03]"
             priority
           />
         </Link>
@@ -52,31 +52,38 @@ export default function Sidebar() {
                 key={item.href}
                 href={item.href}
                 className={cn(
-                  "flex items-center gap-3 px-3 py-2.5 rounded-xl transition-all duration-200 group relative",
+                  "flex items-center gap-3 px-3.5 py-2.5 rounded-2xl transition-all duration-300 group relative cursor-pointer",
                   isActive
-                    ? "text-primary bg-primary/8"
-                    : "text-muted-foreground hover:text-foreground hover:bg-muted/50"
+                    ? "text-primary bg-primary/8 font-bold"
+                    : "text-muted-foreground hover:text-foreground hover:bg-muted/50 font-medium"
                 )}
                 aria-current={isActive ? "page" : undefined}
               >
                 {isActive && (
-                  <span className="absolute left-0 top-2 bottom-2 w-[3px] bg-primary rounded-full" />
+                  <span className="absolute left-0 top-2 bottom-2 w-[3px] bg-primary rounded-r-full" />
                 )}
-                <Icon
-                  size={18}
-                  className={cn(
-                    "shrink-0 transition-colors duration-200",
-                    isActive ? "stroke-[2.2px]" : "stroke-[1.6px]"
-                  )}
-                />
+                <div className={cn(
+                  "p-1.5 rounded-xl transition-all duration-300",
+                  isActive
+                    ? "bg-primary/12 text-primary"
+                    : "text-muted-foreground group-hover:text-foreground group-hover:bg-muted/40"
+                )}>
+                  <Icon
+                    size={17}
+                    className={cn(
+                      "transition-all duration-300",
+                      isActive ? "stroke-[2.2px]" : "stroke-[1.6px]"
+                    )}
+                  />
+                </div>
                 <div className="flex flex-col text-left min-w-0">
                   <span className={cn(
-                    "text-[13px] leading-tight",
-                    isActive ? "font-bold" : "font-semibold"
+                    "text-[13px] leading-tight tracking-[-0.01em]",
+                    isActive ? "font-bold text-foreground" : "font-semibold"
                   )}>
                     {item.label[language]}
                   </span>
-                  <span className="text-[10px] text-muted-foreground font-medium leading-tight mt-0.5 truncate">
+                  <span className="text-[10px] text-muted-foreground/80 font-medium leading-tight mt-0.5 truncate">
                     {item.description[language]}
                   </span>
                 </div>
@@ -87,11 +94,11 @@ export default function Sidebar() {
       </div>
 
       {/* Footer Area: Theme Selector */}
-      <div className="space-y-3 pt-5 border-t border-border">
-        <span className="text-[10px] font-bold text-muted-foreground uppercase tracking-[0.12em] px-1 block">
+      <div className="space-y-3 pt-4 border-t border-sidebar-border/80">
+        <span className="text-[9px] font-bold text-muted-foreground/70 uppercase tracking-[0.16em] px-1 block">
           {language === "en" ? "Appearance" : "रंग-रूप"}
         </span>
-        <div className="grid grid-cols-3 gap-1 p-1 bg-muted/50 rounded-xl">
+        <div className="grid grid-cols-3 gap-1 p-1 bg-muted/40 border border-border/50 rounded-2xl">
           {themeOptions.map((opt) => {
             const Icon = opt.icon;
             const isSelected = theme === opt.id;
@@ -100,10 +107,10 @@ export default function Sidebar() {
                 key={opt.id}
                 onClick={() => setTheme(opt.id)}
                 className={cn(
-                  "flex flex-col items-center justify-center py-2 rounded-lg transition-all duration-200 text-[10px] gap-1.5 cursor-pointer font-semibold",
+                  "flex flex-col items-center justify-center py-2 rounded-xl transition-all duration-300 text-[10px] gap-1 cursor-pointer font-semibold",
                   isSelected
-                    ? "bg-white dark:bg-card text-primary shadow-xs"
-                    : "text-muted-foreground hover:text-foreground"
+                    ? "bg-card text-primary shadow-sm border border-border/70 font-bold"
+                    : "text-muted-foreground hover:text-foreground hover:bg-card/50"
                 )}
                 aria-label={`Set theme to ${opt.label.en}`}
                 aria-pressed={isSelected}

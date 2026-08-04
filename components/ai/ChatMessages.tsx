@@ -127,14 +127,14 @@ export default function ChatMessages({ messages, isLoading, onRegenerate }: Chat
                 className={cn(
                   "p-4 rounded-3xl text-sm transition-all duration-300",
                   isAI
-                    ? "bg-white dark:bg-card border border-border shadow-subtle rounded-tl-xs"
-                    : "bg-primary text-primary-foreground shadow-xs rounded-tr-xs"
+                    ? "bg-card border border-border/90 shadow-paper rounded-tl-xs text-card-foreground"
+                    : "bg-primary text-primary-foreground shadow-paper rounded-tr-xs"
                 )}
               >
                 {isAI ? (
                   renderMarkdown(msg.content)
                 ) : (
-                  <p className="text-[13px] font-semibold leading-relaxed break-words whitespace-pre-wrap select-text">
+                  <p className="text-[13px] font-bold leading-relaxed break-words whitespace-pre-wrap select-text">
                     {msg.content}
                   </p>
                 )}

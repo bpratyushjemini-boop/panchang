@@ -22,23 +22,23 @@ export default function UpcomingFestivalCard() {
   }, [selectedDate, selectedLocation]);
 
   return (
-    <Card className="rounded-3xl border-border bg-white dark:bg-card/50 shadow-subtle overflow-hidden animate-slide-up stagger-2 select-none">
+    <Card className="rounded-3xl border-border/80 bg-card shadow-paper overflow-hidden animate-slide-up stagger-2 select-none">
       {/* Header */}
       <div className="px-6 pt-5 pb-1 flex items-center justify-between">
-        <h2 className="text-[11px] font-bold text-primary uppercase tracking-[0.14em] flex items-center gap-1.5">
-          <Timer size={13} strokeWidth={2.2} />
+        <h2 className="text-[10.5px] font-black text-primary uppercase tracking-[0.14em] flex items-center gap-1.5">
+          <Timer size={12} strokeWidth={2.2} />
           {t("home.upcomingEvents")}
         </h2>
         <Link
           href="/festivals"
-          className="text-[11px] font-semibold text-primary hover:text-primary/80 flex items-center gap-0.5 group transition-colors"
+          className="text-[10.5px] font-semibold text-primary hover:text-primary/80 flex items-center gap-0.5 group transition-colors"
         >
           <span>{t("home.viewAll")}</span>
-          <ArrowRight size={11} className="transition-transform duration-200 group-hover:translate-x-0.5" />
+          <ArrowRight size={10} className="transition-transform duration-200 group-hover:translate-x-0.5" />
         </Link>
       </div>
 
-      <CardContent className="px-6 pb-6 pt-3 space-y-2.5">
+      <CardContent className="px-6 pb-6 pt-3 space-y-2">
         {upcomingEvents.length > 0 ? (
           upcomingEvents.map((item) => {
             let eventDate: Date;
@@ -53,11 +53,11 @@ export default function UpcomingFestivalCard() {
             return (
               <div
                 key={item.id}
-                className="flex items-center justify-between gap-3 p-3.5 rounded-2xl border border-border/50 hover:border-border hover:bg-muted/30 transition-all duration-200"
+                className="flex items-center justify-between gap-3 p-3 rounded-2xl border border-border/50 hover:border-primary/25 hover:bg-muted/20 transition-all duration-300 group/item"
               >
                 {/* Left: Name and Date */}
                 <div className="min-w-0 flex-1">
-                  <h4 className="text-[13px] font-bold text-foreground leading-tight truncate select-text">
+                  <h4 className="text-[13px] font-bold text-foreground leading-tight truncate select-text group-hover/item:text-primary transition-colors duration-300">
                     {item.name[language] || item.name.en}
                   </h4>
                   <div className="flex items-center gap-2 mt-1.5 flex-wrap">
@@ -70,7 +70,7 @@ export default function UpcomingFestivalCard() {
                 </div>
 
                 {/* Right: Countdown */}
-                <span className="text-[11px] font-bold text-primary bg-primary/6 dark:bg-primary/10 px-3 py-1.5 rounded-xl border border-primary/10 whitespace-nowrap shrink-0 tabular-nums">
+                <span className="text-[10.5px] font-bold text-primary bg-primary/8 px-2.5 py-1 rounded-lg border border-primary/15 whitespace-nowrap shrink-0 tabular-nums">
                   {item.daysRemaining === 0
                     ? (isHindi ? "आज" : "Today")
                     : item.daysRemaining === 1
@@ -84,7 +84,7 @@ export default function UpcomingFestivalCard() {
           })
         ) : (
           /* Empty state */
-          <div className="py-8 text-center text-xs font-semibold text-muted-foreground">
+          <div className="py-8 text-center text-xs font-medium text-muted-foreground">
             {isHindi ? "कोई आगामी त्योहार नहीं मिला" : "No upcoming festivals found"}
           </div>
         )}

@@ -4,7 +4,6 @@ import React, { useState, useEffect } from "react";
 import { useApp } from "@/context/AppContext";
 import { calculatePanchang } from "@/utils/panchang";
 import { CheckCircle2, AlertTriangle, Clock, Flame } from "lucide-react";
-import { Card, CardContent } from "@/components/ui/card";
 import { cn } from "@/lib/utils";
 
 export default function MuhurtasList() {
@@ -24,15 +23,12 @@ export default function MuhurtasList() {
   const getMuhurtaStatus = (startStr: string, endStr: string) => {
     if (!currentTime) return "upcoming";
 
-    // Compare hours & minutes of current time
-    // But only if selectedDate is today!
     const isToday =
       selectedDate.getFullYear() === currentTime.getFullYear() &&
       selectedDate.getMonth() === currentTime.getMonth() &&
       selectedDate.getDate() === currentTime.getDate();
 
     if (!isToday) {
-      // If it's another day, don't show active status relative to current time
       return "inactive";
     }
 
@@ -59,20 +55,20 @@ export default function MuhurtasList() {
     switch (status) {
       case "active":
         return (
-          <span className="flex items-center gap-1 text-[10px] md:text-xs font-bold text-emerald-600 dark:text-emerald-400 bg-emerald-100 dark:bg-emerald-950/40 px-2 py-0.5 rounded-full animate-pulse border border-emerald-500/20">
-            <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
-            {language === "en" ? "ACTIVE NOW" : "सक्रिय"}
+          <span className="flex items-center gap-1 text-[9px] font-bold text-emerald-600 dark:text-emerald-400 bg-emerald-500/8 px-2 py-0.5 rounded-full border border-emerald-500/15 animate-pulse">
+            <span className="w-1 h-1 rounded-full bg-emerald-500" />
+            {language === "en" ? "ACTIVE" : "सक्रिय"}
           </span>
         );
       case "ended":
         return (
-          <span className="text-[10px] md:text-xs font-semibold text-muted-foreground bg-muted px-2 py-0.5 rounded-full border border-border">
+          <span className="text-[9px] font-medium text-muted-foreground/60 bg-muted/30 px-2 py-0.5 rounded-full border border-border/30">
             {language === "en" ? "ENDED" : "समाप्त"}
           </span>
         );
       case "upcoming":
         return (
-          <span className="text-[10px] md:text-xs font-semibold text-amber-600 dark:text-amber-400 bg-amber-500/10 px-2 py-0.5 rounded-full border border-amber-500/20">
+          <span className="text-[9px] font-medium text-amber-600 dark:text-amber-400 bg-amber-500/8 px-2 py-0.5 rounded-full border border-amber-500/15">
             {language === "en" ? "UPCOMING" : "आगामी"}
           </span>
         );
@@ -88,36 +84,36 @@ export default function MuhurtasList() {
       <div
         key={m.label.en}
         className={cn(
-          "flex items-center justify-between p-4 rounded-2xl border transition-all duration-300 shadow-2xs bg-white dark:bg-card/50",
+          "flex items-center justify-between p-3.5 rounded-xl border transition-all duration-300",
           status === "active"
-            ? "border-primary/50 shadow-md ring-2 ring-primary/10 dark:bg-primary/5 bg-primary/2"
+            ? "border-primary/40 bg-primary/[0.04] ring-1 ring-primary/10 shadow-sm"
             : status === "ended"
-            ? "opacity-60 border-border bg-slate-50 dark:bg-slate-900/10"
-            : "border-border hover:border-muted-foreground/30"
+            ? "opacity-35 border-border/30 bg-card"
+            : "border-border/40 bg-card hover:border-border/70"
         )}
       >
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-2.5">
           <div
             className={cn(
-              "p-2.5 rounded-xl border",
+              "p-2 rounded-xl border",
               m.isAuspicious
-                ? "bg-emerald-500/10 text-emerald-500 border-emerald-500/20"
-                : "bg-rose-500/10 text-rose-500 border-rose-500/20"
+                ? "bg-emerald-500/8 text-emerald-500 border-emerald-500/15"
+                : "bg-rose-500/8 text-rose-500 border-rose-500/15"
             )}
           >
             {m.isAuspicious ? (
-              <CheckCircle2 size={18} className="stroke-[2.2px]" />
+              <CheckCircle2 size={16} className="stroke-[2px]" />
             ) : (
-              <AlertTriangle size={18} className="stroke-[2.2px]" />
+              <AlertTriangle size={16} className="stroke-[2px]" />
             )}
           </div>
           <div>
-            <h4 className="text-sm md:text-base font-bold text-foreground">
+            <h4 className="text-[12.5px] font-bold text-foreground">
               {m.label[language]}
             </h4>
-            <span className="flex items-center gap-1.5 text-xs text-muted-foreground font-semibold mt-1">
-              <Clock size={12} />
-              {m.start} - {m.end}
+            <span className="flex items-center gap-1.5 text-[10px] text-muted-foreground/70 font-medium mt-0.5">
+              <Clock size={10} />
+              {m.start} – {m.end}
             </span>
           </div>
         </div>
@@ -127,31 +123,31 @@ export default function MuhurtasList() {
   };
 
   return (
-    <div className="space-y-6">
-      <div className="flex items-center gap-2 text-primary font-medium text-sm md:text-base tracking-wider uppercase">
-        <Flame size={16} />
+    <div className="space-y-5">
+      <div className="flex items-center gap-2 text-primary font-bold text-xs tracking-[0.12em] uppercase">
+        <Flame size={14} strokeWidth={2.2} />
         <span>{language === "en" ? "Muhurtas & Daily Timings" : "शुभ-अशुभ मुहूर्त एवं काल"}</span>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
         {/* Auspicious Muhurtas */}
-        <div className="space-y-4">
-          <h3 className="text-base font-extrabold text-emerald-600 dark:text-emerald-400 flex items-center gap-2">
-            <span className="w-2.5 h-2.5 rounded-full bg-emerald-500" />
+        <div className="space-y-3">
+          <h3 className="text-[13px] font-bold text-emerald-700 dark:text-emerald-400 flex items-center gap-2">
+            <span className="w-2 h-2 rounded-full bg-emerald-500" />
             {language === "en" ? "Auspicious Timings (Shubh)" : "शुभ मुहूर्त (सकारात्मक)"}
           </h3>
-          <div className="flex flex-col gap-3">
+          <div className="flex flex-col gap-1.5">
             {auspicious.map(renderMuhurtaItem)}
           </div>
         </div>
 
         {/* Inauspicious Timings */}
-        <div className="space-y-4">
-          <h3 className="text-base font-extrabold text-rose-500 flex items-center gap-2">
-            <span className="w-2.5 h-2.5 rounded-full bg-rose-500" />
+        <div className="space-y-3">
+          <h3 className="text-[13px] font-bold text-rose-700 dark:text-rose-400 flex items-center gap-2">
+            <span className="w-2 h-2 rounded-full bg-rose-500" />
             {language === "en" ? "Inauspicious Timings (Ashubh)" : "अशुभ काल (वर्जित समय)"}
           </h3>
-          <div className="flex flex-col gap-3">
+          <div className="flex flex-col gap-1.5">
             {inauspicious.map(renderMuhurtaItem)}
           </div>
         </div>

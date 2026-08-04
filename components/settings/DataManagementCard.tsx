@@ -53,9 +53,9 @@ export default function DataManagementCard() {
   };
 
   return (
-    <Card className="rounded-3xl border-border shadow-2xs bg-white dark:bg-card/50">
+    <Card className="rounded-3xl border-border/90 shadow-paper bg-card">
       <CardHeader className="pb-3">
-        <CardTitle className="text-sm font-extrabold text-foreground flex items-center gap-2">
+        <CardTitle className="text-sm font-black text-foreground flex items-center gap-2">
           <Database size={18} className="text-primary" />
           <span>{isHindi ? "डेटा प्रबंधन और बैकअप" : "Data Management & Backup"}</span>
         </CardTitle>
@@ -67,15 +67,15 @@ export default function DataManagementCard() {
         <div className="flex flex-col sm:flex-row gap-3">
           <button
             onClick={handleExportData}
-            className="flex-1 inline-flex items-center justify-center gap-2 py-3 px-4 bg-primary/10 hover:bg-primary/15 text-primary border border-primary/20 rounded-2xl text-xs font-extrabold transition-all duration-200 active:scale-95 cursor-pointer"
+            className="flex-1 inline-flex items-center justify-center gap-2 py-3 px-4 bg-primary text-primary-foreground border border-primary rounded-2xl text-xs font-black transition-all duration-200 active:scale-95 cursor-pointer shadow-paper hover:shadow-gold-glow"
           >
-            {copiedSuccess ? <Check size={16} className="text-emerald-500" /> : <Download size={16} />}
+            {copiedSuccess ? <Check size={16} className="text-emerald-300" /> : <Download size={16} />}
             <span>{isHindi ? "बैकअप डाउनलोड करें (JSON)" : "Export Backup (JSON)"}</span>
           </button>
 
           <button
             onClick={handleResetData}
-            className="flex-1 inline-flex items-center justify-center gap-2 py-3 px-4 bg-rose-500/10 hover:bg-rose-500/15 text-rose-500 border border-rose-500/20 rounded-2xl text-xs font-extrabold transition-all duration-200 active:scale-95 cursor-pointer"
+            className="flex-1 inline-flex items-center justify-center gap-2 py-3 px-4 bg-destructive/15 hover:bg-destructive/25 text-destructive border border-destructive/30 rounded-2xl text-xs font-black transition-all duration-200 active:scale-95 cursor-pointer shadow-2xs"
           >
             <Trash2 size={16} />
             <span>{isHindi ? "डेटा रीसेट करें" : "Reset Stored Data"}</span>

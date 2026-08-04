@@ -40,10 +40,10 @@ export default function DailyQuoteCard() {
 
   return (
     <>
-      <Card className="rounded-3xl border-primary/15 bg-linear-to-r from-primary/5 via-transparent to-transparent dark:from-primary/10 shadow-2xs overflow-hidden select-none animate-slide-up">
+      <Card className="rounded-3xl border border-primary/20 bg-linear-to-br from-primary/[0.03] to-card shadow-paper overflow-hidden select-none animate-slide-up">
         <CardContent className="p-6 relative flex flex-col justify-between gap-4">
           {/* Background Decorative Quote Icon */}
-          <Quote className="absolute right-4 top-4 text-primary/10 w-16 h-16 pointer-events-none stroke-[1.2px]" />
+          <Quote className="absolute right-5 top-5 text-primary/[0.06] w-14 h-14 pointer-events-none stroke-[1px]" />
 
           <div className="space-y-3 relative z-10">
             <div className="flex items-center justify-between">
@@ -53,38 +53,38 @@ export default function DailyQuoteCard() {
               </div>
 
               {/* Action Buttons */}
-              <div className="flex items-center gap-1">
+              <div className="flex items-center gap-0.5">
                 <button
                   onClick={handleNextQuote}
                   title={isHindi ? "अगला विचार" : "Next Quote"}
-                  className="p-1.5 rounded-full hover:bg-muted text-muted-foreground hover:text-foreground transition-colors cursor-pointer"
+                  className="p-1.5 rounded-full hover:bg-muted text-muted-foreground hover:text-foreground transition-all duration-300 cursor-pointer hover:rotate-90"
                 >
-                  <RefreshCw size={13} />
+                  <RefreshCw size={12} />
                 </button>
                 <button
                   onClick={handleCopyQuote}
                   title={isHindi ? "कॉपी करें" : "Copy Quote"}
-                  className="p-1.5 rounded-full hover:bg-muted text-muted-foreground hover:text-foreground transition-colors cursor-pointer"
+                  className="p-1.5 rounded-full hover:bg-muted text-muted-foreground hover:text-foreground transition-colors duration-300 cursor-pointer"
                 >
-                  {copied ? <Check size={13} className="text-emerald-500" /> : <Copy size={13} />}
+                  {copied ? <Check size={12} className="text-emerald-500" /> : <Copy size={12} />}
                 </button>
                 <button
                   onClick={() => setIsShareOpen(true)}
                   title={isHindi ? "साझा करें" : "Share"}
-                  className="p-1.5 rounded-full hover:bg-muted text-muted-foreground hover:text-foreground transition-colors cursor-pointer"
+                  className="p-1.5 rounded-full hover:bg-muted text-muted-foreground hover:text-foreground transition-colors duration-300 cursor-pointer"
                 >
-                  <Share2 size={13} />
+                  <Share2 size={12} />
                 </button>
               </div>
             </div>
 
-            <p className="text-sm md:text-base font-extrabold text-foreground italic leading-relaxed select-text">
-              “{quote.text[language]}”
+            <p className="text-sm md:text-[15px] font-bold text-foreground italic leading-relaxed select-text">
+              &ldquo;{quote.text[language]}&rdquo;
             </p>
           </div>
 
           <div className="flex justify-end">
-            <span className="text-[11px] font-bold text-primary select-text bg-primary/10 dark:bg-primary/20 px-3 py-1 rounded-full border border-primary/20">
+            <span className="text-[10.5px] font-bold text-primary select-text bg-primary/8 px-3 py-1 rounded-full border border-primary/15">
               — {quote.source[language]}
             </span>
           </div>

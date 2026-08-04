@@ -80,28 +80,28 @@ export default function FestivalsPage() {
       <div className="flex flex-col md:flex-row gap-4 justify-between items-stretch md:items-center select-none">
         {/* Search Input */}
         <div className="relative flex-1 max-w-md">
-          <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-muted-foreground" size={18} />
+          <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-primary" size={18} />
           <input
             type="text"
             placeholder={language === "en" ? "Search festivals, vrats, or keywords..." : "त्योहार, व्रत या कीवर्ड खोजें..."}
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             onKeyDown={handleSearchKeyDown}
-            className="w-full pl-11 pr-4 py-3 bg-white dark:bg-card border border-border focus:border-primary/50 rounded-full text-sm font-semibold shadow-2xs outline-hidden transition-all duration-300 focus:ring-2 focus:ring-primary/10"
+            className="w-full pl-11 pr-4 py-3 bg-card border border-border/90 focus:border-primary rounded-full text-sm font-bold shadow-paper outline-hidden transition-all duration-300 focus:ring-2 focus:ring-primary/20"
           />
         </div>
 
         {/* Tab Filters */}
-        <div className="flex gap-1.5 p-1 bg-white/65 dark:bg-card/40 border border-border backdrop-blur-xs rounded-full shadow-2xs overflow-x-auto max-w-full">
+        <div className="flex gap-1.5 p-1.5 bg-card border border-border/90 backdrop-blur-xs rounded-full shadow-paper overflow-x-auto max-w-full">
           {filterTabs.map((tab) => (
             <button
               key={tab.id}
               onClick={() => setActiveFilter(tab.id as any)}
               className={cn(
-                "px-4 py-1.5 rounded-full text-xs font-bold transition-all duration-300 active:scale-95 whitespace-nowrap cursor-pointer",
+                "px-4 py-1.5 rounded-full text-xs font-black transition-all duration-300 active:scale-95 whitespace-nowrap cursor-pointer",
                 activeFilter === tab.id
                   ? "bg-primary text-primary-foreground shadow-xs"
-                  : "text-muted-foreground hover:text-foreground hover:bg-muted/40"
+                  : "text-muted-foreground hover:text-foreground hover:bg-muted"
               )}
             >
               {tab.label[language]}
@@ -121,7 +121,7 @@ export default function FestivalsPage() {
             return (
               <div key={fest.id} className="relative group">
                 <Link href={`/festivals/${fest.id}`} className="block h-full">
-                  <Card className="rounded-3xl border-border overflow-hidden transition-all duration-300 hover:border-primary/40 hover:-translate-y-1 shadow-2xs hover:shadow-md bg-white dark:bg-card/50 h-full">
+                  <Card className="rounded-3xl border border-border/90 overflow-hidden transition-all duration-300 hover:border-primary/40 hover:-translate-y-1 shadow-paper bg-card h-full">
                     <CardContent className="p-5 flex items-center justify-between gap-4 h-full">
                       <div className="space-y-2 flex-1 min-w-0">
                         <div className="flex items-center gap-2 flex-wrap">
@@ -132,11 +132,11 @@ export default function FestivalsPage() {
                           </span>
                         </div>
 
-                        <h3 className="text-base font-extrabold text-foreground group-hover:text-primary transition-colors duration-300 truncate">
+                        <h3 className="text-base font-black text-foreground group-hover:text-primary transition-colors duration-300 truncate">
                           {fest.name[language]}
                         </h3>
 
-                        <p className="text-xs text-muted-foreground line-clamp-1 font-medium">
+                        <p className="text-xs text-muted-foreground line-clamp-1 font-semibold">
                           {fest.description[language]}
                         </p>
                       </div>
@@ -149,10 +149,10 @@ export default function FestivalsPage() {
                             toggleFavorite(fest.id);
                           }}
                           className={cn(
-                            "p-2 rounded-full border transition-all hover:scale-110 active:scale-90 cursor-pointer",
+                            "p-2 rounded-full border transition-all hover:scale-110 active:scale-90 cursor-pointer shadow-2xs",
                             isFav
-                              ? "bg-amber-500/10 border-amber-500/20 text-amber-500"
-                              : "border-border text-muted-foreground/45 hover:text-foreground hover:bg-muted"
+                              ? "bg-accent/15 border-accent/30 text-accent"
+                              : "border-border/80 text-muted-foreground/60 hover:text-foreground hover:bg-muted"
                           )}
                         >
                           <svg
@@ -167,7 +167,7 @@ export default function FestivalsPage() {
                           </svg>
                         </button>
 
-                        <div className="p-2 border border-border group-hover:border-primary/20 text-muted-foreground group-hover:text-primary rounded-full transition-all duration-300 group-hover:scale-105">
+                        <div className="p-2 border border-border/80 group-hover:border-primary/30 text-muted-foreground group-hover:text-primary rounded-full transition-all duration-300 group-hover:scale-105 shadow-2xs">
                           <ChevronRight size={16} />
                         </div>
                       </div>

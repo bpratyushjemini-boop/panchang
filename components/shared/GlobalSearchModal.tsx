@@ -99,9 +99,9 @@ export default function GlobalSearchModal({ isOpen, onClose }: GlobalSearchModal
       <div className="absolute inset-0" onClick={onClose} />
 
       {/* Modal Box */}
-      <div className="relative w-full max-w-2xl bg-white dark:bg-card border border-border rounded-3xl shadow-2xl overflow-hidden flex flex-col max-h-[80vh] z-10 animate-scale-in">
+      <div className="relative w-full max-w-2xl bg-card border border-border/90 rounded-3xl shadow-paper overflow-hidden flex flex-col max-h-[80vh] z-10 animate-scale-in">
         {/* Search Header Input */}
-        <div className="flex items-center gap-3 px-4 py-3.5 border-b border-border/80 bg-slate-50/50 dark:bg-slate-900/20">
+        <div className="flex items-center gap-3 px-4 py-3.5 border-b border-border/80 bg-muted/40">
           <Search size={18} className="text-primary shrink-0" />
           <input
             type="text"
@@ -114,7 +114,7 @@ export default function GlobalSearchModal({ isOpen, onClose }: GlobalSearchModal
                 addSearchQuery(query.trim());
               }
             }}
-            className="flex-1 bg-transparent text-sm font-bold text-foreground placeholder:text-muted-foreground outline-hidden"
+            className="flex-1 bg-transparent text-sm font-black text-foreground placeholder:text-muted-foreground outline-hidden"
           />
           {query && (
             <button
@@ -126,7 +126,7 @@ export default function GlobalSearchModal({ isOpen, onClose }: GlobalSearchModal
           )}
           <button
             onClick={onClose}
-            className="px-2.5 py-1 text-xs font-bold text-muted-foreground hover:text-foreground border border-border rounded-lg bg-muted/30"
+            className="px-2.5 py-1 text-xs font-black text-muted-foreground hover:text-foreground border border-border/80 rounded-lg bg-muted/50 shadow-2xs"
           >
             Esc
           </button>
@@ -144,7 +144,7 @@ export default function GlobalSearchModal({ isOpen, onClose }: GlobalSearchModal
               key={tab.id}
               onClick={() => setActiveFilter(tab.id as any)}
               className={cn(
-                "px-3 py-1 rounded-full text-[11px] font-extrabold transition-all active:scale-95 cursor-pointer whitespace-nowrap",
+                "px-3 py-1 rounded-full text-[11px] font-black transition-all active:scale-95 cursor-pointer whitespace-nowrap",
                 activeFilter === tab.id
                   ? "bg-primary text-primary-foreground shadow-2xs"
                   : "text-muted-foreground hover:text-foreground hover:bg-muted/50"
@@ -161,7 +161,7 @@ export default function GlobalSearchModal({ isOpen, onClose }: GlobalSearchModal
           {!query && searchHistory.length > 0 && (
             <div className="space-y-2">
               <div className="flex items-center justify-between">
-                <span className="flex items-center gap-1.5 text-[10px] font-extrabold text-muted-foreground uppercase tracking-wider">
+                <span className="flex items-center gap-1.5 text-[10px] font-black text-muted-foreground uppercase tracking-wider">
                   <History size={12} className="text-primary" />
                   {isHindi ? "हाल के खोज इतिहास" : "Recent Searches"}
                 </span>
@@ -178,7 +178,7 @@ export default function GlobalSearchModal({ isOpen, onClose }: GlobalSearchModal
                   <button
                     key={idx}
                     onClick={() => handleHistoryChipClick(hQuery)}
-                    className="flex items-center gap-1.5 px-3 py-1.5 bg-muted/40 hover:bg-primary/10 hover:text-primary border border-border/60 hover:border-primary/30 rounded-xl text-[11px] font-bold text-foreground transition-all cursor-pointer"
+                    className="flex items-center gap-1.5 px-3 py-1.5 bg-muted/60 hover:bg-primary/10 hover:text-primary border border-border/80 hover:border-primary/30 rounded-xl text-[11px] font-black text-foreground transition-all cursor-pointer shadow-2xs"
                   >
                     <Search size={10} />
                     <span>{hQuery}</span>
@@ -191,7 +191,7 @@ export default function GlobalSearchModal({ isOpen, onClose }: GlobalSearchModal
           {/* Results List */}
           {searchResults.length > 0 ? (
             <div className="space-y-2">
-              <span className="text-[10px] font-extrabold text-muted-foreground uppercase tracking-wider block">
+              <span className="text-[10px] font-black text-muted-foreground uppercase tracking-wider block">
                 {isHindi ? `${searchResults.length} परिणाम मिले` : `${searchResults.length} results found`}
               </span>
 
@@ -204,7 +204,7 @@ export default function GlobalSearchModal({ isOpen, onClose }: GlobalSearchModal
                   return (
                     <div
                       key={item.id}
-                      className="group flex items-center justify-between p-3 bg-white dark:bg-card/60 hover:bg-muted/40 border border-border hover:border-primary/30 rounded-2xl transition-all cursor-pointer"
+                      className="group flex items-center justify-between p-3 bg-card hover:bg-muted/40 border border-border/80 hover:border-primary/30 rounded-2xl transition-all cursor-pointer shadow-2xs"
                     >
                       <Link
                         href={`/festivals/${item.id}`}
@@ -218,10 +218,10 @@ export default function GlobalSearchModal({ isOpen, onClose }: GlobalSearchModal
                             {formattedDate}
                           </span>
                         </div>
-                        <h4 className="text-xs font-extrabold text-foreground group-hover:text-primary transition-colors truncate">
+                        <h4 className="text-xs font-black text-foreground group-hover:text-primary transition-colors truncate">
                           {item.name[language]}
                         </h4>
-                        <p className="text-[11px] text-muted-foreground line-clamp-1 font-medium mt-0.5">
+                        <p className="text-[11px] text-muted-foreground line-clamp-1 font-semibold mt-0.5">
                           {item.description[language]}
                         </p>
                       </Link>
@@ -234,13 +234,13 @@ export default function GlobalSearchModal({ isOpen, onClose }: GlobalSearchModal
                             toggleFavorite(item.id);
                           }}
                           className={cn(
-                            "p-1.5 rounded-full border transition-all hover:scale-110 active:scale-90 cursor-pointer",
+                            "p-1.5 rounded-full border transition-all hover:scale-110 active:scale-90 cursor-pointer shadow-2xs",
                             isFav
-                              ? "bg-amber-500/10 border-amber-500/20 text-amber-500"
-                              : "border-border text-muted-foreground/45 hover:text-foreground hover:bg-muted"
+                              ? "bg-accent/15 border-accent/30 text-accent"
+                              : "border-border/80 text-muted-foreground/60 hover:text-foreground hover:bg-muted"
                           )}
                         >
-                          <Star size={13} className={isFav ? "fill-amber-500" : ""} />
+                          <Star size={13} className={isFav ? "fill-accent text-accent" : ""} />
                         </button>
                         <ChevronRight size={14} className="text-muted-foreground/50 group-hover:text-primary" />
                       </div>
@@ -252,8 +252,8 @@ export default function GlobalSearchModal({ isOpen, onClose }: GlobalSearchModal
           ) : (
             query && (
               <div className="py-10 text-center space-y-2">
-                <Sparkles size={24} className="mx-auto text-muted-foreground/40" />
-                <p className="text-xs font-bold text-muted-foreground">
+                <Sparkles size={24} className="mx-auto text-primary/40" />
+                <p className="text-xs font-black text-muted-foreground">
                   {isHindi ? `"${query}" के लिए कोई परिणाम नहीं मिला` : `No results matching "${query}"`}
                 </p>
               </div>
